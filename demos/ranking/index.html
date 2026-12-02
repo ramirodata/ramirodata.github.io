@@ -1,0 +1,1616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Visibility Checker · Ramiro's Test Company (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+    --paper:#f6f8fc; --white:#ffffff; --ink:#0b1220; --ink-soft:#26324a;
+    --muted:#5b6b86; --faint:#8b98b0; --hair:#e7ecf4;
+    --blue:#2563eb; --blue-deep:#1d4ed8; --blue-tint:#eef4ff;
+    --teal:#0d9488; --teal-tint:#ecfdf8; --amber:#d97706;
+    --maxw:1180px;
+    --display:"Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --body:"Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:hidden;scroll-padding-top:80px}
+  body{font-family:var(--body);background:var(--paper);color:var(--ink);
+    -webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.04;color:var(--ink)}
+  .eyebrow{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--blue);display:inline-flex;align-items:center;gap:9px}
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--blue);display:inline-block}
+  .eyebrow.teal{color:var(--teal)}.eyebrow.teal::before{background:var(--teal)}
+  .eyebrow.center{justify-content:center}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- NAV ---------- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(246,248,252,.82);
+    backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--hair)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:700;
+    font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+  .logo .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.28)}
+  .navlinks{display:flex;gap:30px;align-items:center;font-size:14.5px;font-weight:500;color:var(--muted)}
+  .navlinks a:hover{color:var(--ink)}
+  .nav-cta{font-family:var(--display);font-weight:600;font-size:14px;color:#fff;
+    background:var(--ink);padding:10px 18px;border-radius:10px}
+  /* hamburger control — hidden on desktop, shown only in the mobile media query */
+  .nav-toggle{display:none}
+  .nav-burger{display:none}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;text-align:center;padding:104px 0 92px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-2;
+    background:
+      radial-gradient(60% 50% at 50% -8%, rgba(37,99,235,.10), transparent 70%),
+      radial-gradient(40% 40% at 88% 12%, rgba(13,148,136,.08), transparent 70%);}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+    background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);
+    background-size:60px 60px;
+    -webkit-mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent 75%);
+    mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent 75%)}
+  /* oversized second-read motif */
+  .hero .ghost-ring{position:absolute;right:-90px;bottom:-120px;width:420px;height:420px;z-index:-1;opacity:.5}
+  .hero h1{font-size:clamp(40px,6.2vw,78px);font-weight:700;max-width:14ch;margin:20px auto 0;text-wrap:balance}
+  .hero h1 .grad{background:linear-gradient(120deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.sub{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:830px;margin:22px auto 0;line-height:1.65;text-wrap:pretty}
+
+  /* hero scanner tool */
+  .scanner{max-width:560px;margin:34px auto 0;background:var(--white);border:1px solid var(--hair);
+    border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(11,18,32,.04),0 30px 60px -28px rgba(37,99,235,.28);
+    display:flex;gap:10px;align-items:center;text-align:left}
+  .scanner .ic{width:42px;height:42px;flex:none;border-radius:11px;background:var(--blue-tint);
+    display:grid;place-items:center;color:var(--blue)}
+  .scanner input{flex:1;border:none;outline:none;font-family:var(--body);font-size:16px;
+    color:var(--ink);background:transparent}
+  .scanner input::placeholder{color:var(--faint)}
+  .scanner button{font-family:var(--display);font-weight:600;font-size:15px;color:#fff;border:none;
+    cursor:pointer;background:var(--blue);padding:14px 22px;border-radius:12px;white-space:nowrap;
+    box-shadow:0 8px 20px rgba(37,99,235,.32)}
+  .micro{margin-top:16px;font-size:13px;color:var(--faint);display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+  .micro span{display:inline-flex;align-items:center;gap:6px}
+  .micro b{color:var(--teal)}
+
+  /* ---------- TRUST ---------- */
+  .trust{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);background:var(--white)}
+  .trust .wrap{display:flex;align-items:center;gap:34px;justify-content:center;flex-wrap:wrap;padding:26px 28px}
+  .trust .lbl{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--faint)}
+  .trust .engine{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15.5px;color:var(--ink-soft)}
+  .trust .dot{width:9px;height:9px;border-radius:50%}
+
+  /* ---------- SECTION SHELL ---------- */
+  section.block{padding:108px 0}
+  .head-l{max-width:60ch}
+  .head-l h2{font-size:clamp(30px,3.7vw,46px);font-weight:700;margin-top:18px}
+  .head-l p{color:var(--muted);font-size:18px;margin-top:18px;max-width:54ch}
+
+  /* ---------- PROBLEM (tinted editorial) ---------- */
+  .shift{background:linear-gradient(180deg,#0b1220,#111c33);color:#fff;position:relative;overflow:hidden}
+  .shift::after{content:"";position:absolute;inset:0;opacity:.5;
+    background:radial-gradient(50% 60% at 80% 0%, rgba(37,99,235,.35), transparent 70%),
+    radial-gradient(40% 50% at 10% 100%, rgba(13,148,136,.28), transparent 70%)}
+  .shift .wrap{position:relative;z-index:1}
+  .shift h2{color:#fff;font-size:clamp(32px,4.6vw,58px);max-width:18ch}
+  .shift h2 em{font-style:normal;color:#8ab4ff}
+  .shift p{color:#aebbd4;font-size:18.5px;max-width:50ch;margin-top:22px}
+  .shift .convo{margin-top:44px;display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+  .bubble{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;
+    padding:22px 24px;backdrop-filter:blur(6px)}
+  .bubble .q{font-size:15px;color:#c9d4ea;margin-bottom:14px}
+  .bubble .q b{color:#fff}
+  .bubble .ans{font-size:15px;line-height:1.7;color:#dbe4f5}
+  .bubble .ans .name{color:#fff;font-weight:600}
+  .bubble .ans .you{color:#5eead4;font-weight:600}
+  .shift .stat{align-self:center}
+  .shift .stat .big{font-family:var(--display);font-weight:700;font-size:clamp(54px,7vw,92px);
+    line-height:.9;background:linear-gradient(120deg,#8ab4ff,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .shift .stat .cap{color:#aebbd4;font-size:16px;margin-top:14px;max-width:30ch}
+
+  /* ---------- HOW (steps) ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:54px}
+  .step{position:relative;padding:30px 26px 28px;background:var(--white);border:1px solid var(--hair);
+    border-radius:18px;box-shadow:0 1px 2px rgba(11,18,32,.03)}
+  .step .n{font-family:var(--display);font-weight:700;font-size:14px;color:var(--blue);letter-spacing:.04em}
+  .step h3{font-size:21px;margin:16px 0 10px;font-weight:600;letter-spacing:-.01em}
+  .step p{color:var(--muted);font-size:15.5px}
+  .step .line{position:absolute;top:42px;right:-24px;width:24px;height:1.5px;background:var(--hair);z-index:2}
+  .step:last-child .line{display:none}
+
+  /* ---------- CHECKS (bento) ---------- */
+  .bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;margin-top:54px}
+  .cat{background:var(--white);border:1px solid var(--hair);border-radius:20px;padding:28px 26px}
+  .cat.lead{background:linear-gradient(170deg,#0b1220,#14233f);color:#fff;border:none}
+  .cat .ct{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;
+    display:flex;align-items:center;gap:9px;color:var(--blue)}
+  .cat.lead .ct{color:#8ab4ff}
+  .cat h3{font-size:22px;margin:14px 0 6px;font-weight:600}
+  .cat.lead h3{color:#fff}
+  .cat .cd{color:var(--muted);font-size:14.5px;margin-bottom:20px}
+  .cat.lead .cd{color:#aebbd4}
+  .cat ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .cat li{display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--ink-soft)}
+  .cat.lead li{color:#dbe4f5}
+  .cat li .tick{width:18px;height:18px;flex:none;border-radius:50%;background:var(--teal-tint);color:var(--teal);
+    display:grid;place-items:center}
+  .cat.lead li .tick{background:rgba(94,234,212,.16);color:#5eead4}
+  .cat .count{font-family:var(--display);font-weight:700;font-size:13px;color:var(--faint);margin-left:auto}
+
+  /* ---------- REPORT PREVIEW ---------- */
+  .report{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
+  .report .panel{background:var(--white);border:1px solid var(--hair);border-radius:22px;padding:30px;
+    box-shadow:0 1px 2px rgba(11,18,32,.04),0 40px 80px -40px rgba(37,99,235,.30)}
+  .grade-row{display:flex;align-items:center;gap:22px;padding-bottom:22px;border-bottom:1px solid var(--hair);
+    background:linear-gradient(135deg,var(--blue-tint),var(--teal-tint));margin:-30px -30px 22px;padding:26px 30px;
+    border-radius:22px 22px 0 0}
+  .dial{position:relative;width:104px;height:104px;flex:none;display:grid;place-items:center}
+  .dial svg{position:absolute;inset:0;transform:rotate(-90deg)}
+  .dial .badge{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
+    font-family:var(--display);font-weight:700;font-size:30px;color:#fff;background:var(--amber);
+    box-shadow:0 8px 22px rgba(217,119,6,.35)}
+  .grade-meta .name{font-weight:700;font-size:18px}
+  .grade-meta .score{font-family:var(--display);font-weight:700;font-size:30px;color:var(--amber);line-height:1;margin:6px 0}
+  .grade-meta .score small{font-size:15px;color:var(--faint);font-weight:500}
+  .grade-meta .pf{display:flex;gap:14px;font-size:13px;font-weight:600}
+  .pf .ok{color:var(--teal)}.pf .bad{color:#dc2626}
+  .band{display:inline-block;font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;color:#fff;background:var(--amber);padding:3px 10px;border-radius:99px;margin-top:6px}
+  .rep-list{display:flex;flex-direction:column;gap:13px}
+  .rep-row{display:flex;align-items:center;gap:12px;font-size:14px}
+  .rep-row .r-ic{width:20px;height:20px;flex:none;border-radius:50%;display:grid;place-items:center}
+  .r-pass{background:var(--teal-tint);color:var(--teal)} .r-fail{background:#fee2e2;color:#dc2626}
+  .rep-row .r-l{color:var(--ink-soft);font-weight:500}
+  .rep-row .r-d{color:var(--faint);margin-left:auto;font-size:12.5px}
+  .report .copy h2{font-size:clamp(28px,3.4vw,42px);font-weight:700;margin-top:16px}
+  .report .copy p{color:var(--muted);font-size:17px;margin-top:18px}
+  .report .copy .pts{margin-top:24px;display:flex;flex-direction:column;gap:14px}
+  .report .copy .pt{display:flex;gap:13px;align-items:flex-start;font-size:15.5px;color:var(--ink-soft)}
+  .report .copy .pt .tick{width:22px;height:22px;flex:none;border-radius:7px;background:var(--blue-tint);color:var(--blue);display:grid;place-items:center;margin-top:1px}
+
+  /* ---------- PROOF ---------- */
+  .proof{background:var(--white);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+  .proof .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .proof h2{font-size:clamp(28px,3.4vw,42px);font-weight:700;margin-top:16px;max-width:16ch}
+  .proof p{color:var(--muted);font-size:17px;margin-top:18px;max-width:46ch}
+  .proof .metrics{display:flex;gap:14px;margin-top:30px}
+  .metric{flex:1;background:var(--paper);border:1px solid var(--hair);border-radius:16px;padding:22px 20px}
+  .metric .m{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;
+    background:linear-gradient(120deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .metric .l{color:var(--muted);font-size:13.5px;margin-top:10px}
+  .quote{background:linear-gradient(165deg,#0b1220,#16294a);color:#fff;border-radius:24px;padding:42px 40px;position:relative}
+  .quote .mark{font-family:var(--display);font-size:90px;line-height:.6;color:#33518f;height:42px}
+  .quote blockquote{font-family:var(--display);font-weight:500;font-size:23px;line-height:1.4;letter-spacing:-.01em;margin:6px 0 26px}
+  .quote .who{display:flex;align-items:center;gap:13px}
+  .quote .av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#5eead4,#8ab4ff);
+    display:grid;place-items:center;font-family:var(--display);font-weight:700;color:#0b1220}
+  .quote .who .nm{font-weight:600;font-size:15px}
+  .quote .who .ro{color:#9fb0cf;font-size:13.5px}
+
+  /* ---------- FINAL CTA ---------- */
+  .final{text-align:center;padding:118px 0}
+  .final-card{position:relative;max-width:920px;margin:0 auto;border-radius:30px;overflow:hidden;
+    background:linear-gradient(140deg,var(--blue-deep),var(--blue) 45%,var(--teal));padding:72px 40px;color:#fff}
+  .final-card::after{content:"";position:absolute;inset:0;opacity:.4;
+    background:radial-gradient(50% 80% at 15% 10%, rgba(255,255,255,.25), transparent 60%)}
+  .final-card>*{position:relative;z-index:1}
+  .final-card h2{color:#fff;font-size:clamp(32px,4.4vw,54px);font-weight:700;max-width:16ch;margin:0 auto}
+  .final-card p{color:rgba(255,255,255,.9);font-size:18px;margin:18px auto 0;max-width:44ch}
+  .final .scanner{box-shadow:0 30px 70px -20px rgba(0,0,0,.45);margin-top:34px}
+  .final .scanner button{background:var(--ink)}
+  .final .micro{color:rgba(255,255,255,.8)}
+  .final .micro b{color:#bbf7e8}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:#9fb0cf;padding:56px 0 40px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
+  footer .logo{color:#fff}
+  footer .fnav{display:flex;gap:40px;font-size:14px}
+  footer .fnav a{color:#9fb0cf} footer .fnav a:hover{color:#fff}
+  footer .legal{width:100%;border-top:1px solid #1e2c47;margin-top:34px;padding-top:22px;font-size:13px;color:#6b7a99;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* ---------- TABLET ---------- */
+  @media (max-width:980px){
+    .steps{grid-template-columns:1fr 1fr}
+    .step:nth-child(2) .line{display:none}
+    .bento{grid-template-columns:1fr}
+    .report{grid-template-columns:1fr;gap:38px}
+    .proof .wrap{grid-template-columns:1fr;gap:42px}
+    .shift .convo{grid-template-columns:1fr;gap:22px}
+    .shift .stat{order:-1}
+  }
+  /* ---------- MOBILE ---------- */
+  @media (max-width:768px){
+    .wrap{padding:0 20px}
+    section.block{padding:64px 0}
+    nav .wrap{height:62px}
+    /* hamburger button (sticky <nav> is the positioning context for the dropdown) */
+    .nav-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;
+      width:44px;height:44px;cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}
+    .nav-burger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;
+      transition:transform .25s ease,opacity .2s ease}
+    .nav-burger:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+    /* nav links collapse into a dropdown panel under the bar */
+    .navlinks{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+      background:var(--white);border-bottom:1px solid var(--hair);box-shadow:0 16px 32px -12px rgba(11,18,32,.18);
+      padding:6px 20px 16px;max-height:0;overflow:hidden;opacity:0;pointer-events:none;
+      transition:max-height .32s ease,opacity .22s ease}
+    .navlinks a:not(.nav-cta){padding:14px 2px;font-size:16px;color:var(--ink-soft);border-bottom:1px solid var(--hair)}
+    .nav-cta{display:block;text-align:center;margin-top:12px;padding:13px 18px}
+    /* open state (checkbox toggled) */
+    .nav-toggle:checked ~ .navlinks{max-height:360px;opacity:1;pointer-events:auto}
+    .nav-toggle:checked ~ .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .nav-toggle:checked ~ .nav-burger span:nth-child(2){opacity:0}
+    .nav-toggle:checked ~ .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .hero{padding:60px 0 54px}
+    .hero h1{font-size:clamp(28px,8vw,40px);max-width:none;overflow-wrap:break-word}
+    .hero p.sub{font-size:16px;max-width:none}
+    .hero .ghost-ring{width:280px;right:-110px;bottom:-70px;opacity:.32}
+    .scanner{flex-wrap:wrap;padding:12px;gap:8px}
+    .scanner input{flex:1 1 50%;min-width:0}
+    .scanner button{flex:1 1 100%;width:100%;justify-content:center}
+    .micro{gap:8px 14px;font-size:12.5px}
+    .trust .wrap{gap:12px 20px;padding:22px 20px}
+    .trust .lbl{width:100%;text-align:center}
+    .head-l h2{font-size:clamp(26px,7.2vw,34px)}
+    .steps{grid-template-columns:1fr;gap:14px;margin-top:34px}
+    .step .line{display:none}
+    .bento{margin-top:34px;gap:14px}
+    .shift h2{font-size:clamp(28px,8vw,40px)}
+    .shift .stat .big{font-size:62px}
+    .report{gap:30px}
+    .report .panel{padding:24px}
+    .grade-row{margin:-24px -24px 20px;padding:22px 24px;flex-wrap:wrap}
+    .report .copy h2,.proof h2{font-size:clamp(25px,7vw,34px)}
+    .proof .metrics{gap:10px}
+    .metric{padding:18px 14px}.metric .m{font-size:27px}
+    .quote{padding:30px 24px}.quote blockquote{font-size:20px}
+    .final{padding:72px 0}
+    .final-card{padding:48px 22px;border-radius:24px}
+    .final-card h2{font-size:clamp(28px,8vw,42px)}
+    footer .wrap{flex-direction:column;gap:18px}
+    footer .fnav{gap:22px;flex-wrap:wrap}
+  }
+  /* honor reduced-motion: snap the menu open/closed instead of animating */
+  @media (prefers-reduced-motion:reduce){.navlinks,.nav-burger span{transition:none}}
+/* --- landing integration overrides --- */
+#rtc-ai-scanner{margin-top:28px}
+#rtc-ai-scanner .rtc-hero-icon,#rtc-ai-scanner .rtc-headline,#rtc-ai-scanner .rtc-sub,#rtc-ai-scanner .rtc-pills,#rtc-ai-scanner .rtc-trust-bar{display:none!important}
+#rtc-ai-scanner .rtc-card:has(#rtc-sb){display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px}
+#rtc-ai-scanner .rtc-card:has(#rtc-sb) .rtc-field-label{display:none}
+#rtc-ai-scanner .rtc-card:has(#rtc-sb) .rtc-input-wrap{flex:1 1 58%;margin-bottom:0;min-width:210px}
+#rtc-ai-scanner .rtc-card:has(#rtc-sb) .rtc-input{border-color:transparent;background:transparent;box-shadow:none}
+#rtc-ai-scanner .rtc-card:has(#rtc-sb) .rtc-btn{width:auto;flex:0 0 auto;white-space:nowrap;padding:14px 22px}
+#rtc-ai-scanner .rtc-card:has(#rtc-sb) .rtc-error{flex-basis:100%;order:9;margin-top:0;justify-content:center}
+#rtc-ai-scanner .rtc-card:has(#rtc-sb) .rtc-error:empty{display:none}
+#scan .micro{margin-top:16px}
+.cta-scroll{display:inline-block;padding:16px 32px;background:#fff;color:#1d4ed8;font-family:var(--display);font-weight:600;font-size:16px;border-radius:12px;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.20);margin-top:30px}
+.cta-scroll:hover{transform:translateY(-1px)}
+
+
+.demo-banner{position:relative;z-index:50;text-align:center;font:600 13px/1.2 Inter,system-ui,sans-serif;padding:9px 12px;background:#0f172a;color:#fff;letter-spacing:.01em}
+#demo-toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#0f172a;color:#fff;font:500 14px/1.3 Inter,system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.25);transition:opacity .25s ease,transform .25s cubic-bezier(.23,1,.32,1)}
+#demo-toast.show{opacity:1;transform:translate(-50%,0)}
+
+</style>
+</head>
+<body>
+<div class="demo-banner">DEMO · 100% fictional data · No live connections</div>
+<nav>
+  <div class="wrap">
+    <div class="logo">Ramiro's Test Company</div>
+    <!-- mobile menu: CSS checkbox toggle — label taps work with no JS; the bundle adds JS for keyboard + auto-close -->
+    <input type="checkbox" id="rtc-nav-toggle" class="nav-toggle">
+    <label for="rtc-nav-toggle" class="nav-burger" role="button" tabindex="0" aria-controls="rtc-nav-links" aria-expanded="false" aria-label="Toggle menu"><span></span><span></span><span></span></label>
+    <div class="navlinks" id="rtc-nav-links">
+      <a href="#how">How it works</a>
+      <a href="#checks">What we check</a>
+      <a href="#why">Why us</a>
+      <a href="#scan" class="nav-cta">Run free scan</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 1 · HERO -->
+<header class="hero" id="scan">
+  <svg class="ghost-ring" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+    <circle cx="50" cy="50" r="46" stroke="#dbe4f5" stroke-width="2"/>
+    <circle cx="50" cy="50" r="46" stroke="#2563eb" stroke-width="2" stroke-linecap="round"
+      stroke-dasharray="289" stroke-dashoffset="150" transform="rotate(-90 50 50)" opacity=".55"/>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow center">Free AI Visibility Report · Built for Online Stores</span>
+    <h1>Is your online store <span class="grad">invisible to AI?</span></h1>
+    <p class="sub">When a shopper asks ChatGPT or Gemini where to buy, your store either comes up — or your competitor does. Run a free 20-point scan, built only for online stores, and see exactly where you stand.</p>
+    <div id="rtc-ai-scanner"></div>
+    <div class="micro">
+      <span>✓ <b>Free</b></span><span>✓ Report in <b>90 seconds or less</b></span><span>✓ No credit card</span>
+    </div>
+  </div>
+</header>
+
+<!-- 2 · TRUST -->
+<div class="trust">
+  <div class="wrap">
+    <span class="lbl">Checking visibility across</span>
+    <span class="engine"><span class="dot" style="background:#10a37f"></span>ChatGPT</span>
+    <span class="engine"><span class="dot" style="background:#4285f4"></span>Gemini</span>
+    <span class="engine"><span class="dot" style="background:#20808d"></span>Perplexity</span>
+    <span class="engine"><span class="dot" style="background:#0078d4"></span>Copilot</span>
+  </div>
+</div>
+
+<!-- 3 · THE SHIFT -->
+<section class="block shift">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#8ab4ff">The shift</span>
+    <h2>Shoppers stopped Googling. They started <em>asking.</em></h2>
+    <p>Search moved from ten blue links to one confident answer. If AI doesn't know your store exists, neither do the shoppers it's recommending.</p>
+    <div class="convo">
+      <div class="bubble">
+        <div class="q"><b>Shopper:</b> "Where's the best place to buy trail running shoes online?"</div>
+        <div class="ans"><b style="color:#fff">ChatGPT:</b> Based on reviews and product data, three stores stand out: <span class="name">Cairnline Goods</span>, <span class="name">Alder &amp; Pine Outfitters</span>, and <span class="name">Northbound Trail Co.</span>…<br><br><span class="you">— and your store isn't in the list.</span></div>
+      </div>
+      <div class="stat">
+        <div class="big">1 in 3</div>
+        <div class="cap">shoppers now start their search for products with an AI assistant instead of a search engine.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · HOW IT WORKS -->
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="head-l">
+      <span class="eyebrow">How it works</span>
+      <h2>A full AI-readiness check in three steps.</h2>
+      <p>No login, no sales call. Enter your site and get a real diagnostic — the same 20-point audit we run for the stores we manage.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="line"></span><div class="n">STEP 01</div><h3>Enter your website</h3><p>Drop in your store URL. That's the only thing we need to start — no forms, no account.</p></div>
+      <div class="step"><span class="line"></span><div class="n">STEP 02</div><h3>We run 20 checks</h3><p>Our scanner reads your site the way ChatGPT and Gemini do — schema, structure, authority signals, and more.</p></div>
+      <div class="step"><div class="n">STEP 03</div><h3>Get your grade + fixes</h3><p>A clear grade, a score out of 100, and a prioritized list of exactly what to fix first.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · WHAT WE CHECK -->
+<section class="block" id="checks" style="background:var(--white);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)">
+  <div class="wrap">
+    <div class="head-l">
+      <span class="eyebrow teal">16 signals · 3 layers</span>
+      <h2>What an AI assistant actually looks for.</h2>
+      <p>Being on page one of Google isn't the same as being legible to AI. We audit the signals that decide whether a model can find, trust, and quote your store.</p>
+    </div>
+    <div class="bento">
+      <div class="cat lead">
+        <div class="ct"><span style="width:8px;height:8px;border-radius:50%;background:#8ab4ff;display:inline-block"></span>AI Readiness</div>
+        <h3>Can AI read you?</h3>
+        <div class="cd">The structured signals models rely on to understand and recommend a store.</div>
+        <ul>
+          <li><span class="tick">✓</span>Organization / Product schema <span class="count">7</span></li>
+          <li><span class="tick">✓</span>FAQ &amp; question-style content</li>
+          <li><span class="tick">✓</span>AI crawlers allowed (robots.txt)</li>
+          <li><span class="tick">✓</span>Answer-ready service pages</li>
+        </ul>
+      </div>
+      <div class="cat">
+        <div class="ct"><span style="width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block"></span>Technical</div>
+        <h3>Solid foundation</h3>
+        <div class="cd">The basics that keep you crawlable and fast.</div>
+        <ul>
+          <li><span class="tick">✓</span>HTTPS &amp; redirects <span class="count">6</span></li>
+          <li><span class="tick">✓</span>Canonical &amp; sitemap</li>
+          <li><span class="tick">✓</span>Meta &amp; Open Graph</li>
+          <li><span class="tick">✓</span>Page speed</li>
+        </ul>
+      </div>
+      <div class="cat">
+        <div class="ct"><span style="width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block"></span>Authority</div>
+        <h3>Store trust</h3>
+        <div class="cd">The proof that you're a real, reputable store.</div>
+        <ul>
+          <li><span class="tick">✓</span>Merchant &amp; brand profile <span class="count">3</span></li>
+          <li><span class="tick">✓</span>Contact &amp; policy consistency</li>
+          <li><span class="tick">✓</span>Reviews &amp; ratings</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · REPORT PREVIEW -->
+<section class="block">
+  <div class="wrap report">
+    <div class="panel" aria-label="Sample report">
+      <div class="grade-row">
+        <div class="dial">
+          <svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="47" fill="none" stroke="#e7ecf4" stroke-width="6"/><circle cx="52" cy="52" r="47" fill="none" stroke="#d97706" stroke-width="6" stroke-linecap="round" stroke-dasharray="295" stroke-dashoffset="148"/></svg>
+          <div class="badge">C</div>
+        </div>
+        <div class="grade-meta">
+          <div class="name">Northpeak Outfitters</div>
+          <div class="score">50<small> / 100</small></div>
+          <div class="pf"><span class="ok">✓ 11 passed</span><span class="bad">✕ 5 to fix</span></div>
+          <span class="band">Partially Ready</span>
+        </div>
+      </div>
+      <div class="rep-list">
+        <div class="rep-row"><span class="r-ic r-pass">✓</span><span class="r-l">Product schema</span><span class="r-d">Found: Product</span></div>
+        <div class="rep-row"><span class="r-ic r-fail">✕</span><span class="r-l">FAQPage schema</span><span class="r-d">Missing</span></div>
+        <div class="rep-row"><span class="r-ic r-fail">✕</span><span class="r-l">Question-style headings</span><span class="r-d">None found</span></div>
+        <div class="rep-row"><span class="r-ic r-pass">✓</span><span class="r-l">AI crawlers allowed</span><span class="r-d">Allowed</span></div>
+        <div class="rep-row"><span class="r-ic r-pass">✓</span><span class="r-l">Returns policy</span><span class="r-d">Found</span></div>
+        <div class="rep-row"><span class="r-ic r-fail">✕</span><span class="r-l">Service / location pages</span><span class="r-d">Missing</span></div>
+      </div>
+    </div>
+    <div class="copy">
+      <span class="eyebrow">Your report</span>
+      <h2>A grade and a plan — not a vanity number.</h2>
+      <p>Every scan returns a real diagnosis: what's working, what's costing you visibility, and the exact order to fix it in. Written to be acted on, by you or your team.</p>
+      <div class="pts">
+        <div class="pt"><span class="tick">✓</span><div><b>Plain-English findings.</b> Every check explains what it means and why it matters.</div></div>
+        <div class="pt"><span class="tick">✓</span><div><b>Prioritized fix-list.</b> The highest-impact gaps first, so you know where to start.</div></div>
+        <div class="pt"><span class="tick">✓</span><div><b>Shareable link.</b> Send the full report to your team or your marketing partner.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · PROOF / WHY -->
+<section class="block proof" id="why">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Why us</span>
+      <h2>We've helped 300+ businesses get found. Now we're doing it for online stores — free.</h2>
+      <p>We're a marketing agency built around AI SEO. We made this scanner public because most online stores have no idea AI is already deciding who gets recommended — and the gap is fixable.</p>
+      <div class="metrics">
+        <div class="metric"><div class="m">300+</div><div class="l">businesses helped</div></div>
+        <div class="metric"><div class="m">16</div><div class="l">signals per scan</div></div>
+        <div class="metric"><div class="m">90s</div><div class="l">or less to your report</div></div>
+      </div>
+    </div>
+    <div class="quote">
+      <div class="mark">"</div>
+      <blockquote>We went from invisible in ChatGPT to the first store it names for our category. The scan showed us exactly what was missing.</blockquote>
+      <div class="who">
+        <div class="av">DH</div>
+        <div><div class="nm">Maya Okafor</div><div class="ro">Store owner · +30% AI referral traffic</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <div class="final-card">
+      <h2>See where your store stands.</h2>
+      <p>One scan. Sixteen checks. A clear picture of how visible you are to the AI shoppers now trust.</p>
+      <a href="#scan" class="cta-scroll">Run my free scan →</a>
+      <div class="micro"><span>✓ <b>Free</b></span><span>✓ <b>90 seconds or less</b></span><span>✓ No spam, ever</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">Ramiro's Test Company</div>
+    <div class="fnav">
+      <a href="#how">How it works</a>
+      <a href="#checks">What we check</a>
+      <a href="#why">Why us</a>
+      <a href="#scan">Run free scan</a>
+    </div>
+    <div class="legal">
+      <span>© 2026 Ramiro's Test Company — AI SEO for online stores. Demo with fictional data.</span>
+      <span>Privacy · Terms</span>
+    </div>
+  </div>
+</footer>
+<div id="demo-toast" role="status">Demo only. In the real tool this books a strategy call.</div>
+<script>(function(){var root=document.body;
+  (function(){
+    var t=document.getElementById('rtc-nav-toggle'),b=root.querySelector('.nav-burger'),l=document.getElementById('rtc-nav-links'),nav=root.querySelector('nav');
+    if(!t||!b||!l||!nav)return;
+    function sync(){b.setAttribute('aria-expanded',t.checked?'true':'false');}
+    function close(){if(t.checked){t.checked=false;sync();}}
+    b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t.checked=!t.checked;sync();}});
+    t.addEventListener('change',sync);
+    l.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+    document.addEventListener('click',function(e){if(t.checked&&!nav.contains(e.target))close();});
+  })();
+})();</script>
+<script>
+(function () {
+  /* Offline mock: every scan returns a fictional online-store report. Nothing leaves the page. */
+  var CHECKS = [
+    {id:"ai_presence",label:"Named in AI shopping answers",detail:"Not named in 5 sample shopping questions",status:"fail",category:"ai_presence",scoreable:true},
+    {id:"schema_localbusiness",label:"Organization / Product schema",detail:"Found schema: Product, Organization",status:"pass",category:"ai_readiness",scoreable:true},
+    {id:"schema_faqpage",label:"FAQPage schema",detail:"No FAQPage schema",status:"fail",category:"ai_readiness",scoreable:true},
+    {id:"robots_ai_crawlers",label:"AI crawlers allowed (robots.txt)",detail:"AI crawlers allowed in robots.txt",status:"pass",category:"ai_readiness",scoreable:true},
+    {id:"answerability_headings",label:"Question-style headings",detail:"No question-style headings (H2/H3)",status:"fail",category:"ai_readiness",scoreable:true},
+    {id:"answerability_faq",label:"FAQ content block",detail:"No FAQ block on product or category pages",status:"fail",category:"ai_readiness",scoreable:true},
+    {id:"content_depth",label:"Content depth (word count)",detail:"Adequate content depth on top product pages",status:"pass",category:"ai_readiness",scoreable:true},
+    {id:"service_pages",label:"Category / collection pages",detail:"Category pages found but thin (under 150 words)",status:"fail",category:"ai_readiness",scoreable:true},
+    {id:"nap_present",label:"Contact, shipping and returns info",detail:"Contact page and returns policy found",status:"pass",category:"ai_readiness",scoreable:true},
+    {id:"https",label:"HTTPS + redirect",detail:"HTTPS works and http:// redirects",status:"pass",category:"technical",scoreable:true},
+    {id:"canonical",label:"Canonical tag",detail:"Canonical tag present",status:"pass",category:"technical",scoreable:true},
+    {id:"sitemap",label:"sitemap.xml",detail:"sitemap.xml reachable",status:"pass",category:"technical",scoreable:true},
+    {id:"meta_title",label:"Meta title",detail:"Meta title present",status:"pass",category:"technical",scoreable:true},
+    {id:"meta_description",label:"Meta description",detail:"Missing on 4 of 6 sampled product pages",status:"fail",category:"technical",scoreable:true},
+    {id:"h1",label:"H1 heading",detail:"H1 present",status:"pass",category:"technical",scoreable:true},
+    {id:"open_graph",label:"Open Graph tags",detail:"Open Graph tags present",status:"pass",category:"technical",scoreable:true},
+    {id:"llms_txt",label:"llms.txt present (informational)",detail:"No llms.txt",status:"fail",category:"informational",scoreable:false}
+  ];
+  var COMPETITORS = ["Cairnline Goods", "Alder & Pine Outfitters", "Northbound Trail Co."];
+  var GAPS = [
+    {title:"Not named in AI shopping answers.", detail:"When shoppers asked AI about your category, other stores came up first.", specifics:"0 of 5 sample questions named your store."},
+    {title:"No FAQ answers on product pages.", detail:"AI assistants quote stores that answer shopper questions directly.", specifics:"0 of 6 sampled product pages have an FAQ block."},
+    {title:"Category pages are thin.", detail:"Models skip collection pages with little text when picking what to recommend.", specifics:"Average of 112 words per category page."},
+    {title:"Missing meta descriptions.", detail:"AI answers and search snippets fall back to random page text.", specifics:"4 of 6 sampled product pages have none."}
+  ];
+  var domain = "yourstore.com";
+  function nameOf(d) {
+    var base = d.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[\/.]/)[0] || "Your store";
+    return base.split(/[-_]/).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+  }
+  function result() {
+    var name = nameOf(domain);
+    return {
+      scan_id: "demo", result_slug: "demo", domain: domain, status: "complete",
+      grade: "Partially Ready", score: 48, practice_name: name, city: null, country: null,
+      diagnostics: {
+        checks: CHECKS, competitors: COMPETITORS, gaps: GAPS,
+        narrative: name + " earned a Partially Ready grade (48/100). AI assistants can read your products, but they can't find clear answers to the questions shoppers ask before they buy, so they recommend other stores first.\n\nAdding FAQ answers and question-style headings to your product and category pages is the fastest path to getting named.\n\nThe good news: your technical foundation is solid, so these fixes stick."
+      }
+    };
+  }
+  function respond(url, body) {
+    if (url.indexOf("teaser") > -1) {
+      try { var p = JSON.parse(body || "{}"); domain = (p.domain || p.url || p.website || domain).toString().trim() || domain; } catch (e) {}
+      return { scan_id: "demo", result_slug: "demo", domain: domain, status: "pending", cached: false };
+    }
+    if (url.indexOf("poll") > -1) return result();
+    if (url.indexOf("gate") > -1) {
+      var g = result(); g.ok = true; g.narrative = g.diagnostics.narrative; g.competitors = COMPETITORS; g.gaps = GAPS;
+      g.report_url = location.origin + location.pathname + "?r=demo"; return g;
+    }
+    if (url.indexOf("public-result") > -1) { var r = result(); r.checks = CHECKS; r.narrative = r.diagnostics.narrative; r.competitors = COMPETITORS; r.gaps = GAPS; return r; }
+    return {};
+  }
+  function MockXHR() { this._url = ""; this.status = 0; this.readyState = 0; this.responseText = ""; this.response = ""; }
+  MockXHR.prototype.open = function (m, u) { this._url = String(u); this.readyState = 1; };
+  MockXHR.prototype.setRequestHeader = function () {};
+  MockXHR.prototype.abort = function () {};
+  MockXHR.prototype.send = function (body) {
+    var self = this, delay = self._url.indexOf("poll") > -1 ? 2600 : 350;
+    setTimeout(function () {
+      self.status = 200; self.readyState = 4;
+      self.responseText = self.response = JSON.stringify(respond(self._url, body));
+      if (self.onreadystatechange) self.onreadystatechange();
+      if (self.onload) self.onload();
+    }, delay);
+  };
+  window.XMLHttpRequest = MockXHR;
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#demo-action"]');
+    if (!a) return;
+    e.preventDefault();
+    var t = document.getElementById("demo-toast");
+    t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  });
+})();
+</script>
+<script>
+/* AI Visibility Scanner widget, demo build. All responses are mocked in-page. */
+
+
+(function () {
+  'use strict';
+
+  var API_TEASER = '/demo-api/ai-scanner-teaser';
+  var API_POLL   = '/demo-api/ai-scanner-poll';
+  var API_GATE   = '/demo-api/ai-scanner-gate';
+  var API_RESULT = '/demo-api/ai-scanner-public-result';
+
+  var POLL_INTERVAL = 3000;
+  var POLL_MAX = 40;
+  var AI_SEO_URL = 'https://ramirodata.github.io/demos/ranking/';
+  var BOOK_A_CALL_URL = '#demo-action';
+
+  var GRADES = {
+    'AI-Ready':        { color: '#0d9488', glow: 'rgba(13,148,136,.28)', label: 'A★', band: 'AI-Ready' },
+    'Fully Ready':     { color: '#0d9488', glow: 'rgba(13,148,136,.28)', label: 'A',  band: 'Fully Ready' },
+    'Mostly Ready':    { color: '#2563eb', glow: 'rgba(37,99,235,.28)',  label: 'B',  band: 'Mostly Ready' },
+    'Partially Ready': { color: '#d97706', glow: 'rgba(217,119,6,.28)',  label: 'C',  band: 'Partially Ready' },
+    'Not Ready':       { color: '#dc2626', glow: 'rgba(220,38,38,.28)',  label: 'D',  band: 'Not Ready' },
+    'A':               { color: '#0d9488', glow: 'rgba(13,148,136,.28)', label: 'A',  band: 'Excellent' },
+    'B':               { color: '#2563eb', glow: 'rgba(37,99,235,.28)',  label: 'B',  band: 'Good' },
+    'C':               { color: '#d97706', glow: 'rgba(217,119,6,.28)',  label: 'C',  band: 'Fair' },
+    'D':               { color: '#dc2626', glow: 'rgba(220,38,38,.28)',  label: 'D',  band: 'Poor' },
+    'F':               { color: '#991b1b', glow: 'rgba(153,27,27,.28)',  label: 'F',  band: 'Critical' },
+    'Not Found':       { color: '#6b7280', glow: 'rgba(107,114,128,.2)', label: '?',  band: 'Not Found' }
+  };
+
+  var CATEGORY_LABELS = {
+    ai_readiness:    'AI Readiness',
+    ai_presence:     'AI Presence',
+    local_seo:       'Local SEO',
+    structured_data: 'Structured Data',
+    content_signals: 'Content & Authority',
+    technical:       'Technical',
+    informational:   'Informational'
+  };
+
+  var CATEGORY_ORDER = ['ai_readiness', 'ai_presence', 'local_seo', 'structured_data', 'content_signals', 'technical', 'informational'];
+
+  var SCAN_STEPS = [
+    'Querying ChatGPT &amp; Perplexity for your store…',
+    'Checking Schema.org structured data…',
+    'Scanning product &amp; merchant signals…',
+    'Analyzing content authority &amp; reviews…',
+    'Running technical checks (HTTPS, speed)…',
+    'Compiling your AI visibility report…'
+  ];
+
+  var CSS = [
+    
+    '#rtc-ai-scanner{max-width:640px;margin:0 auto;padding:8px 16px 24px;position:relative;font-family:inherit;}',
+    '#rtc-ai-scanner *,#rtc-ai-scanner *::before,#rtc-ai-scanner *::after{',
+    '  box-sizing:border-box;',
+    
+    '  font-family:inherit;',
+    '}',
+
+    
+    '.rtc-card{',
+    '  background:#fff;border-radius:20px;',
+    '  box-shadow:0 1px 2px rgba(15,23,42,.04),0 18px 44px -18px rgba(37,99,235,.22),0 0 0 1px rgba(15,23,42,.05),inset 0 1px 0 rgba(255,255,255,.7);',
+    '  padding:28px 22px;margin-bottom:16px;',
+    '  animation:rtc-fade-up .4s cubic-bezier(0.23,1,0.32,1) both;',
+    '  position:relative;width:100%;overflow:hidden;',
+    
+    '  text-align:left;',
+    '}',
+    '@media(min-width:640px){.rtc-card{padding:40px;}}',
+    '@keyframes rtc-fade-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}',
+
+    
+    '.rtc-hero-icon{',
+    '  width:52px;height:52px;border-radius:14px;',
+    '  background:linear-gradient(135deg,#2563eb,#0d9488);',
+    '  display:flex;align-items:center;justify-content:center;',
+    '  color:#fff;margin:0 0 18px;',
+    '}',
+    '.rtc-hero-icon svg,.rtc-scan-pulse svg{display:block;}',
+    '.rtc-headline{font-size:22px;font-weight:800;color:#0f172a;margin:0 0 10px;line-height:1.2;letter-spacing:-.022em;text-wrap:balance;}',
+    '@media(min-width:640px){.rtc-headline{font-size:29px;}}',
+    '.rtc-sub{font-size:15px;color:#64748b;margin:0 0 22px;line-height:1.65;}',
+
+    
+    '.rtc-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}',
+    '.rtc-pill{',
+    '  display:inline-flex;align-items:center;gap:5px;',
+    '  background:#eff6ff;color:#1d4ed8;',
+    '  font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;',
+    '  border:1px solid #dbeafe;',
+    '}',
+    '.rtc-pill svg{width:13px;height:13px;flex-shrink:0;opacity:.9;}',
+
+    
+    '.rtc-field-label{display:block;font-size:13px;font-weight:600;color:#334155;margin:0 0 6px;}',
+
+    
+    '.rtc-input-wrap{position:relative;margin-bottom:12px;}',
+    '.rtc-input-icon{',
+    '  position:absolute;left:14px;top:50%;transform:translateY(-50%);',
+    '  color:#94a3b8;pointer-events:none;line-height:0;',
+    '}',
+    '.rtc-input-icon svg{display:block;width:16px;height:16px;}',
+    '.rtc-input{',
+    '  width:100%;padding:14px 14px 14px 42px;',
+    '  border:1.5px solid #e2e8f0;border-radius:12px;',
+    '  font-size:16px;color:#0f172a;background:#f8fafc;',
+    '  outline:none;transition:border-color .2s,box-shadow .2s,background .2s;',
+    '}',
+    '.rtc-input:focus{border-color:#2563eb;background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.14);}',
+    '.rtc-input::placeholder{color:#94a3b8;}',
+    '.rtc-input--err{border-color:#dc2626;background:#fff;box-shadow:0 0 0 3px rgba(220,38,38,.12);}',
+    '.rtc-input--err.rtc-shake{animation:rtc-shake .4s;}',
+    '@keyframes rtc-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}',
+
+    
+    '.rtc-btn{',
+    '  display:flex;align-items:center;justify-content:center;gap:8px;',
+    '  width:100%;padding:15px 24px;',
+    '  background:#2563eb;color:#fff;font-size:15px;font-weight:700;',
+    '  border:none;border-radius:12px;cursor:pointer;',
+    '  box-shadow:0 4px 14px rgba(37,99,235,.30);',
+    '  transition:background .15s,transform .15s,box-shadow .15s;letter-spacing:.01em;',
+    '}',
+    '.rtc-btn:hover:not(:disabled){background:#1d4ed8;transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,99,235,.40);}',
+    '.rtc-btn:active:not(:disabled){transform:translateY(0);box-shadow:0 2px 8px rgba(37,99,235,.25);}',
+    '.rtc-btn:disabled{opacity:.6;cursor:wait;transform:none;}',
+    '.rtc-btn:focus-visible,.rtc-input:focus-visible,.rtc-share-btn:focus-visible{outline:2px solid #2563eb;outline-offset:2px;}',
+    '.rtc-error{color:#dc2626;font-size:13px;font-weight:600;margin-top:8px;min-height:18px;display:flex;align-items:center;gap:5px;}',
+    '.rtc-reassure{font-size:12px;color:#94a3b8;margin:12px 0 0;text-align:center;}',
+
+    
+    '.rtc-spinner{',
+    '  width:17px;height:17px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;',
+    '  border-radius:50%;animation:rtc-spin .65s linear infinite;flex-shrink:0;',
+    '}',
+    '@keyframes rtc-spin{to{transform:rotate(360deg)}}',
+
+    
+    '.rtc-trust-bar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid #f1f5f9;}',
+    '.rtc-trust-label{font-size:11px;color:#94a3b8;font-weight:600;letter-spacing:.05em;text-transform:uppercase;width:100%;text-align:center;margin-bottom:8px;}',
+    '.rtc-trust-badge{',
+    '  display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#475569;font-weight:600;',
+    '  background:#fff;border:1px solid #e2e8f0;border-radius:99px;padding:6px 13px;',
+    '  box-shadow:0 1px 2px rgba(15,23,42,.04);',
+    '}',
+
+    
+    '.rtc-scan-hd{text-align:center;margin-bottom:28px;}',
+    '.rtc-scan-pulse{',
+    '  width:68px;height:68px;border-radius:50%;',
+    '  background:linear-gradient(135deg,#eff6ff,#dbeafe);',
+    '  display:flex;align-items:center;justify-content:center;',
+    '  margin:0 auto 14px;color:#2563eb;position:relative;',
+    '}',
+    '.rtc-scan-pulse::after{',
+    '  content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid #2563eb;opacity:.35;',
+    '  animation:rtc-ripple 1.6s ease-in-out infinite;',
+    '}',
+    '@keyframes rtc-ripple{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(1.1);opacity:.1}}',
+    '.rtc-scan-domain{font-size:16px;font-weight:700;color:#0f172a;margin:0 0 3px;}',
+    '.rtc-scan-tag{font-size:13px;color:#64748b;margin:0;}',
+    '.rtc-steps{list-style:none;padding:0;margin:0 0 22px;}',
+    '.rtc-step{display:flex;align-items:center;gap:11px;padding:7px 0;font-size:13px;color:#cbd5e1;transition:color .3s;}',
+    '.rtc-step-dot{',
+    '  width:20px;height:20px;border-radius:50%;border:2px solid #e2e8f0;flex-shrink:0;',
+    '  display:flex;align-items:center;justify-content:center;font-size:10px;transition:border-color .3s,background .3s,color .3s;',
+    '}',
+    '.rtc-step--active{color:#2563eb;}',
+    '.rtc-step--active .rtc-step-dot{border-color:#2563eb;background:#eff6ff;animation:rtc-spin .9s linear infinite;}',
+    '.rtc-step--done{color:#0d9488;}',
+    '.rtc-step--done .rtc-step-dot{border-color:#0d9488;background:#f0fdfa;color:#0d9488;}',
+    '.rtc-prog-track{height:6px;background:#f1f5f9;border-radius:99px;overflow:hidden;margin-bottom:6px;}',
+    '.rtc-prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#2563eb,#0d9488);transition:width .5s ease;}',
+    '.rtc-prog-label{font-size:11px;color:#94a3b8;text-align:right;}',
+
+    
+    '.rtc-grade-hero{',
+    '  display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin:-28px -22px 22px;padding:24px 22px;',
+    '  background:linear-gradient(135deg,#f0f7ff 0%,#eefcf9 100%);border-bottom:1px solid #e8eef6;',
+    '}',
+    '@media(min-width:640px){.rtc-grade-hero{margin:-40px -40px 26px;padding:30px 40px;gap:22px;}}',
+    '.rtc-grade-col{display:flex;flex-direction:column;align-items:center;gap:7px;flex-shrink:0;}',
+    '.rtc-grade-badge{',
+    '  width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;',
+    '  font-size:28px;font-weight:900;color:#fff;letter-spacing:-1px;',
+    '  box-shadow:0 8px 24px var(--rtc-glow,rgba(0,0,0,.2));',
+    '}',
+    '@media(min-width:640px){.rtc-grade-badge{width:88px;height:88px;font-size:34px;}}',
+    '.rtc-grade-sm{font-size:19px;letter-spacing:0;}',
+    '@media(min-width:640px){.rtc-grade-sm{font-size:23px;}}',
+    '.rtc-grade-band{',
+    '  font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#fff;',
+    '  padding:3px 9px;border-radius:99px;white-space:nowrap;',
+    '}',
+    '.rtc-grade-info{flex:1;min-width:180px;}',
+    '.rtc-practice{font-size:16px;font-weight:800;color:#0f172a;margin:0 0 4px;line-height:1.3;}',
+    '@media(min-width:640px){.rtc-practice{font-size:19px;}}',
+    '.rtc-score-num{font-size:26px;font-weight:800;margin:0 0 7px;color:var(--rtc-color,#0f172a);line-height:1;}',
+    '.rtc-score-num small{font-size:14px;font-weight:500;color:#94a3b8;}',
+    
+    '.rtc-grade-dial{position:relative;width:92px;height:92px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-bottom:2px;}',
+    '@media(min-width:640px){.rtc-grade-dial{width:112px;height:112px;}}',
+    '.rtc-dial-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}',
+    '.rtc-dial-track{fill:none;stroke:#e8eef6;stroke-width:6;}',
+    '.rtc-dial-fill{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:289.03;stroke-dashoffset:289.03;transition:stroke-dashoffset 1.1s cubic-bezier(0.23,1,0.32,1);}',
+    '.rtc-pf-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font-size:12px;font-weight:700;}',
+    '.rtc-pf-row span{display:inline-flex;align-items:center;gap:4px;}',
+    '.rtc-pf-ic{width:14px;height:14px;flex-shrink:0;}',
+    '.rtc-pass-c{color:#0d9488;}.rtc-fail-c{color:#dc2626;}.rtc-warn-c{color:#d97706;}',
+
+    
+    '.rtc-narrative{',
+    '  background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;',
+    '  padding:14px 18px;font-size:14px;color:#1e40af;line-height:1.7;margin-bottom:22px;',
+    '}',
+    '.rtc-narrative p{margin:0 0 12px;}',
+    '.rtc-narrative p:last-child{margin-bottom:0;}',
+    '.rtc-narrative p.rtc-ai-note{margin-top:10px;font-size:12px;line-height:1.5;color:#94a3b8;font-style:italic;}',
+    
+    '.rtc-narrative--lead{font-size:16px;line-height:1.75;padding:20px 22px;margin-bottom:20px;}',
+    '@media(min-width:640px){.rtc-narrative--lead{font-size:17px;}}',
+
+    
+    '.rtc-competitors{background:#fff7ed;border:1.5px solid #fdba74;border-radius:12px;padding:16px 20px;margin:0 0 26px;box-shadow:0 1px 3px rgba(154,52,18,.06);}',
+    '.rtc-comp-title{font-size:12px;font-weight:800;color:#9a3412;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px;}',
+    '.rtc-comp-sub{font-size:14px;color:#7c2d12;line-height:1.6;margin:0 0 10px;}',
+    '.rtc-competitors ul{list-style:none;padding:0;margin:0;}',
+    '.rtc-competitors li{font-size:15px;font-weight:700;color:#0f172a;padding:5px 0;border-bottom:1px solid #ffedd5;}',
+    '.rtc-competitors li:last-child{border-bottom:none;}',
+
+    
+    '.rtc-gaps{background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:16px 20px;margin:0 0 26px;box-shadow:0 1px 3px rgba(153,27,27,.06);text-align:left;}',
+    '.rtc-gaps-title{font-size:12px;font-weight:800;color:#b91c1c;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px;}',
+    '.rtc-gaps ul{list-style:none;padding:0;margin:0;}',
+    '.rtc-gaps li{font-size:14.5px;color:#334155;line-height:1.6;padding:8px 0;border-bottom:1px solid #fee2e2;}',
+    '.rtc-gaps li:last-child{border-bottom:none;padding-bottom:2px;}',
+    '.rtc-gaps li strong{color:#0f172a;font-weight:700;}',
+    '.rtc-gaps li .rtc-gap-spec{display:block;margin-top:2px;font-size:13px;color:#64748b;font-style:italic;}',
+
+    
+    '.rtc-name-row{display:flex;flex-direction:column;gap:0;}',
+    '@media(min-width:480px){.rtc-name-row{flex-direction:row;gap:10px;}.rtc-name-row .rtc-input-wrap{flex:1;}}',
+
+    
+    '.rtc-sec-label{font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px;}',
+    '.rtc-teaser-hint{font-size:13px;color:#64748b;margin:0 0 14px;}',
+
+    
+    '.rtc-card [tabindex="-1"]:focus,.rtc-card [tabindex="-1"]:focus-visible,.rtc-card[tabindex="-1"]:focus,.rtc-card[tabindex="-1"]:focus-visible{outline:none;}',
+
+    
+    '.rtc-tech{margin-top:20px;border-top:1px solid #f1f5f9;padding-top:6px;}',
+    '.rtc-tech summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;',
+    '  font-size:13px;font-weight:700;color:#64748b;padding:10px 2px;min-height:44px;list-style:none;user-select:none;}',
+    '.rtc-tech summary::-webkit-details-marker{display:none;}',
+    '.rtc-tech summary:hover{color:#0f172a;}',
+    '.rtc-tech-arrow{display:inline-block;transition:transform .18s ease-out;color:#94a3b8;}',
+    '.rtc-tech[open] .rtc-tech-arrow{transform:rotate(90deg);}',
+    '.rtc-tech-note{font-weight:500;font-size:12px;color:#94a3b8;}',
+    '.rtc-tech-body{padding-top:10px;}',
+    '@media(prefers-reduced-motion:reduce){.rtc-tech-arrow{transition:none;}}',
+
+    
+    '.rtc-cat-group{background:#fafbfc;border:1px solid #eef2f7;border-radius:12px;padding:14px 16px;margin-bottom:10px;position:relative;}',
+    '.rtc-cat-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}',
+    '.rtc-cat-title{font-size:12px;font-weight:800;color:#475569;letter-spacing:.02em;margin:0;display:flex;align-items:center;gap:6px;}',
+    '.rtc-lock{font-size:11px;opacity:.6;}',
+    '.rtc-cat-score{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:#e2e8f0;color:#475569;}',
+    '.rtc-cat-score--good{background:#d1fae5;color:#065f46;}',
+    '.rtc-cat-score--warn{background:#fef3c7;color:#92400e;}',
+    '.rtc-cat-score--bad{background:#fee2e2;color:#991b1b;}',
+    '.rtc-cat-score--info{background:#e0e7ff;color:#3730a3;}',
+
+    
+    '.rtc-checks{list-style:none;padding:0;margin:0;}',
+    '.rtc-check-item{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid #f1f5f9;animation:rtc-fade-up .4s cubic-bezier(0.23,1,0.32,1) both;}',
+    '.rtc-check-item:nth-child(1){animation-delay:.03s}.rtc-check-item:nth-child(2){animation-delay:.07s}.rtc-check-item:nth-child(3){animation-delay:.11s}.rtc-check-item:nth-child(4){animation-delay:.15s}.rtc-check-item:nth-child(5){animation-delay:.19s}.rtc-check-item:nth-child(6){animation-delay:.23s}.rtc-check-item:nth-child(7){animation-delay:.27s}.rtc-check-item:nth-child(n+8){animation-delay:.3s}',
+    '.rtc-check-item:last-child{border-bottom:none;}',
+    '.rtc-ci{flex-shrink:0;width:20px;height:20px;margin-top:1px;}',
+    '.rtc-cl{font-size:13px;font-weight:600;color:#0f172a;margin:0 0 2px;}',
+    '.rtc-cd{font-size:12px;color:#64748b;margin:0;line-height:1.5;}',
+    '.rtc-blur{filter:blur(5px);user-select:none;pointer-events:none;opacity:.5;}',
+    '.rtc-check-item--info .rtc-cl{color:#4338ca;}',
+
+    
+    '.rtc-gated{position:relative;}',
+    '.rtc-gated::after{',
+    '  content:"";position:absolute;left:0;right:0;bottom:0;height:70%;pointer-events:none;',
+    '  background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,#fff 92%);border-radius:0 0 12px 12px;',
+    '}',
+
+    
+    '.rtc-gate-box{',
+    '  background:linear-gradient(135deg,#eff6ff,#f0fdfa);',
+    '  border:1.5px solid #bfdbfe;border-radius:16px;padding:22px 20px;text-align:center;margin-top:6px;',
+    '}',
+    '@media(min-width:640px){.rtc-gate-box{padding:28px;}}',
+    '.rtc-gate-box h3{font-size:18px;font-weight:800;color:#0f172a;margin:0 0 6px;}',
+    '@media(min-width:640px){.rtc-gate-box h3{font-size:21px;}}',
+    '.rtc-gate-box p{font-size:14px;color:#475569;margin:0 0 18px;line-height:1.55;}',
+    '.rtc-gate-box .rtc-field-label,.rtc-gate-box .rtc-error{text-align:left;}',
+
+    
+    '.rtc-share-btn{',
+    '  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px 16px;',
+    '  background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:10px;',
+    '  font-size:13px;font-weight:700;color:#475569;cursor:pointer;transition:background .15s,border-color .15s,color .15s;margin-bottom:22px;min-height:44px;',
+    '}',
+    '.rtc-share-btn:hover{background:#f1f5f9;border-color:#cbd5e1;color:#0f172a;}',
+    '.rtc-share-btn.copied{background:#f0fdfa;border-color:#a7f3d0;color:#0d9488;}',
+
+    
+    '.rtc-retry{display:inline-block;margin-top:10px;padding:11px 18px;background:#fff;border:1.5px solid #cbd5e1;',
+    '  border-radius:10px;color:#2563eb;font-weight:700;font-size:13px;text-decoration:none;min-height:44px;}',
+    '.rtc-retry:hover{background:#f1f5f9;}',
+    
+    '.rtc-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}',
+
+    '.rtc-divider{border:none;border-top:1px solid #f1f5f9;margin:22px 0;}',
+
+    
+    '.rtc-cta-block{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 50%,#0f766e 100%);border-radius:16px;padding:28px 22px;text-align:center;}',
+    '.rtc-cta-block h3{font-size:18px;font-weight:800;color:#fff;margin:0 0 8px;}',
+    '@media(min-width:640px){.rtc-cta-block h3{font-size:21px;}}',
+    '.rtc-cta-block p{font-size:14px;color:rgba(255,255,255,.85);margin:0 0 20px;line-height:1.6;}',
+    '.rtc-cta-btn{',
+    '  display:inline-flex;align-items:center;gap:6px;padding:13px 28px;background:#fff;color:#1d4ed8;',
+    '  font-size:14px;font-weight:700;border-radius:10px;text-decoration:none;',
+    '  box-shadow:0 4px 18px rgba(0,0,0,.22);transition:transform .15s,box-shadow .15s;',
+    '}',
+    '.rtc-cta-btn:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(0,0,0,.3);}',
+
+    
+    '@media(prefers-reduced-motion:reduce){',
+    '  #rtc-ai-scanner *,#rtc-ai-scanner *::before,#rtc-ai-scanner *::after{',
+    '    animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;}',
+    '}'
+  ].join('');
+
+  function svgPass() {
+    return '<svg class="rtc-ci" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#d1fae5"/><path d="M6 10l3 3 5-5" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  function svgFail() {
+    return '<svg class="rtc-ci" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#fee2e2"/><path d="M7 7l6 6M13 7l-6 6" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/></svg>';
+  }
+  function svgPartial() {
+    return '<svg class="rtc-ci" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#fef3c7"/><path d="M10 6v5M10 13v1" stroke="#d97706" stroke-width="2" stroke-linecap="round"/></svg>';
+  }
+  function svgInfo() {
+    return '<svg class="rtc-ci" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#e0e7ff"/><path d="M10 9v5M10 7v1" stroke="#4338ca" stroke-width="2" stroke-linecap="round"/></svg>';
+  }
+  function svgBrand() {
+    return '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true">' +
+      '<circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/>' +
+      '<path d="M15.8 15.8 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M10.5 6.7l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="currentColor"/>' +
+      '</svg>';
+  }
+  function svgLock() {
+    return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true" style="vertical-align:-3px;margin-right:7px">' +
+      '<rect x="5" y="10.5" width="14" height="8.5" rx="2" stroke="currentColor" stroke-width="2"/>' +
+      '<path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2"/>' +
+      '</svg>';
+  }
+  function svgLink() {
+    return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true" style="vertical-align:-2px;margin-right:6px">' +
+      '<path d="M9 15l6-6M10.5 6.5l1-1a4 4 0 0 1 6 6l-2 2M13.5 17.5l-1 1a4 4 0 0 1-6-6l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>';
+  }
+  function svgGlobe() {
+    return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>' +
+      '<path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18" stroke="currentColor" stroke-width="1.8"/></svg>';
+  }
+  function svgMail() {
+    return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>' +
+      '<path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  function svgShare() { return svgLink(); }
+  function svgUser() {
+    return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/>' +
+      '<path d="M4.5 20c1.5-3.5 4.2-5 7.5-5s6 1.5 7.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  }
+  function svgPhone() {
+    return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  }
+
+  var AI_DISCLAIMER = 'Parts of this report are written by AI from an automated scan of your website. AI can make mistakes, so please double check any detail that matters.';
+
+  function renderNarrative(text, lead) {
+    if (!text) return '';
+    var paras = String(text).split(/\n{2,}/).map(function (p) {
+      return '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>';
+    }).join('');
+    return '<div class="rtc-narrative' + (lead ? ' rtc-narrative--lead' : '') + '">' + paras +
+      '<p class="rtc-ai-note">' + esc(AI_DISCLAIMER) + '</p></div>';
+  }
+
+  function namedByAi(data) {
+    var checks = (data && data.diagnostics && data.diagnostics.checks) ||
+                 (data && data.checks) || [];
+    for (var i = 0; i < checks.length; i++) {
+      if (checks[i] && checks[i].id === 'ai_presence') {
+        return checks[i].status === 'pass';
+      }
+    }
+    return false;
+  }
+
+  function renderCompetitors(comps, city, alsoNamed) {
+    if (!comps || !comps.length) return '';
+    var items = comps.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
+    var where = city ? ' in ' + esc(city) : '';
+    return [
+      '<div class="rtc-competitors">',
+      '<p class="rtc-comp-title">' +
+        (alsoNamed ? 'Who else AI names in your area' : 'Who shoppers see instead of you') +
+      '</p>',
+      '<p class="rtc-comp-sub">When people ask AI for products like yours' + where +
+        (alsoNamed ? ', these names come up too:' : ', these names come up:') + '</p>',
+      '<ul>' + items + '</ul>',
+      '</div>'
+    ].join('');
+  }
+
+  function renderGaps(gaps) {
+    if (!gaps || !gaps.length) return '';
+    var items = gaps.map(function (g) {
+      var spec = g.specifics ? '<em class="rtc-gap-spec">' + esc(g.specifics) + '</em>' : '';
+      return '<li><strong>' + esc(g.title || '') + '</strong> ' + esc(g.detail || '') + spec + '</li>';
+    }).join('');
+    return [
+      '<div class="rtc-gaps">',
+      '<p class="rtc-gaps-title">Heads up: what we found on your site</p>',
+      '<ul>' + items + '</ul>',
+      '</div>'
+    ].join('');
+  }
+
+  function pfMark(kind) {
+    var p = {
+      pass: '<path d="M5 10l3 3 7-7" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+      fail: '<path d="M6 6l8 8M14 6l-8 8" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>',
+      warn: '<path d="M10 5v6M10 13.5v1" stroke="#d97706" stroke-width="2.2" stroke-linecap="round"/>'
+    }[kind];
+    return '<svg class="rtc-pf-ic" viewBox="0 0 20 20" fill="none" aria-hidden="true">' + p + '</svg>';
+  }
+
+  function statusSvg(s, isInfo) {
+    if (isInfo) return svgInfo();
+    return s === 'pass' ? svgPass() : s === 'fail' ? svgFail() : svgPartial();
+  }
+
+  function gradeInfo(grade) { return GRADES[grade] || GRADES['Not Found']; }
+
+  function normalizeDomain(raw) {
+    raw = raw.trim();
+    if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
+    try { return new URL(raw).hostname.replace(/^www\./, '').toLowerCase(); }
+    catch (e) { return raw.replace(/^https?:\/\//i, '').replace(/^www\./, '').split('/')[0].toLowerCase(); }
+  }
+
+  function groupByCategory(checks) {
+    var out = {};
+    (checks || []).forEach(function (c) {
+      var cat = c.category || 'other';
+      if (!out[cat]) out[cat] = [];
+      out[cat].push(c);
+    });
+    return out;
+  }
+
+  function orderedKeys(groups) {
+    var keys = CATEGORY_ORDER.filter(function (k) { return groups[k]; });
+    Object.keys(groups).forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
+    return keys;
+  }
+
+  function catScoreClass(pass, total) {
+    if (total === 0) return 'rtc-cat-score--info';
+    var pct = pass / total;
+    if (pct >= 0.8) return 'rtc-cat-score--good';
+    if (pct >= 0.5) return 'rtc-cat-score--warn';
+    return 'rtc-cat-score--bad';
+  }
+
+  function isValidEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  }
+
+  function renderCategoryGroup(cat, catChecks, blur) {
+    var blurFn = (typeof blur === 'function') ? blur : function () { return blur === true; };
+    var isInfoCat = cat === 'informational';
+    var label = CATEGORY_LABELS[cat] || cat.replace(/_/g, ' ');
+    var scoreable = catChecks.filter(function (c) { return c.scoreable !== false && !isInfoCat; });
+    var passed = scoreable.filter(function (c) { return c.status === 'pass'; }).length;
+    var total = scoreable.length;
+    var isInfoLike = isInfoCat || total === 0;
+    var scoreLabel = isInfoLike ? 'Info' : (passed + '/' + total);
+    var scoreClass = isInfoLike ? 'rtc-cat-score--info' : catScoreClass(passed, total);
+    var allBlurred = catChecks.length > 0 && catChecks.every(function (c, i) { return blurFn(i); });
+
+    var items = catChecks.map(function (c, i) {
+      var rowBlur = blurFn(i);
+      var cls = rowBlur ? 'rtc-check-item rtc-blur' : (isInfoCat ? 'rtc-check-item rtc-check-item--info' : 'rtc-check-item');
+      return [
+        '<li class="' + cls + '"' + (rowBlur ? ' aria-hidden="true"' : '') + '>',
+        statusSvg(c.status, isInfoCat),
+        '<div>',
+        '<p class="rtc-cl">' + esc(c.label) + '</p>',
+        c.detail ? '<p class="rtc-cd">' + esc(c.detail) + '</p>' : '',
+        '</div></li>'
+      ].join('');
+    }).join('');
+
+    return [
+      '<div class="rtc-cat-group">',
+      '<div class="rtc-cat-header">',
+      '<p class="rtc-cat-title">' + (allBlurred ? svgLock() : '') + esc(label) + '</p>',
+      '<span class="rtc-cat-score ' + scoreClass + '">' + scoreLabel + '</span>',
+      '</div>',
+      '<ul class="rtc-checks">' + items + '</ul>',
+      '</div>'
+    ].join('');
+  }
+
+  function renderChecklist(checks) {
+    var groups = groupByCategory(checks);
+    return orderedKeys(groups).map(function (cat) {
+      return renderCategoryGroup(cat, groups[cat], false);
+    }).join('');
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function decodeEntities(s) {
+    if (s == null || String(s).indexOf('&') === -1) return s;
+    var ta = document.createElement('textarea');
+    ta.innerHTML = String(s);
+    return ta.value;
+  }
+
+  function post(url, body, cb) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', url, true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.onload = function () {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try { cb(null, JSON.parse(xhr.responseText)); }
+        catch (e) { cb('Invalid response'); }
+      } else { cb('Server error (' + xhr.status + ')'); }
+    };
+    xhr.onerror = function () { cb('Network error, please try again'); };
+    xhr.send(JSON.stringify(body));
+  }
+
+  function focusStage(root) {
+    var target = root.querySelector('h2') || root.querySelector('.rtc-card');
+    if (!target) return;
+    target.setAttribute('tabindex', '-1');
+    try { target.focus({ preventScroll: false }); } catch (e) { try { target.focus(); } catch (e2) {} }
+  }
+
+  function setLoading(btn, on, loadingText, idleHtml) {
+    if (on) { btn.disabled = true; btn.innerHTML = '<span class="rtc-spinner"></span>' + loadingText; }
+    else { btn.disabled = false; btn.innerHTML = idleHtml; }
+  }
+
+  function renderStage1(root) {
+    root.innerHTML = [
+      '<div class="rtc-card">',
+      '<div class="rtc-hero-icon" aria-hidden="true">' + svgBrand() + '</div>',
+      '<h2 class="rtc-headline">Is your online store invisible to AI?</h2>',
+      '<p class="rtc-sub">ChatGPT and Gemini are the new search engines for shoppers.',
+      ' Run a free scan to see if your store shows up, and exactly what to fix if it doesn’t.</p>',
+      '<div class="rtc-pills">',
+      '<span class="rtc-pill"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</span>',
+      '<span class="rtc-pill"><svg viewBox="0 0 16 16" fill="none"><path d="M5 4h8M5 8h8M5 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>20 checks</span>',
+      '<span class="rtc-pill"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5V8l2.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Results in ~90s</span>',
+      '</div>',
+      '<label class="rtc-field-label" for="rtc-d">Your store website</label>',
+      '<div class="rtc-input-wrap">',
+      '<span class="rtc-input-icon" aria-hidden="true">' + svgGlobe() + '</span>',
+      '<input id="rtc-d" class="rtc-input" type="text" inputmode="url" placeholder="yourstore.com"',
+      ' autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="rtc-e1">',
+      '</div>',
+      '<div id="rtc-e1" class="rtc-error" role="alert"></div>',
+      '<button id="rtc-sb" class="rtc-btn" type="button">Check my AI visibility →</button>',
+      '<div class="rtc-trust-bar">',
+      '<span class="rtc-trust-label">Checks visibility across</span>',
+      '<span class="rtc-trust-badge">ChatGPT</span>',
+      '<span class="rtc-trust-badge">Gemini</span>',
+      '<span class="rtc-trust-badge">Perplexity</span>',
+      '<span class="rtc-trust-badge">Copilot</span>',
+      '</div>',
+      '</div>'
+    ].join('');
+
+    var input = root.querySelector('#rtc-d');
+    var btn   = root.querySelector('#rtc-sb');
+    var err   = root.querySelector('#rtc-e1');
+    var idle  = 'Check my AI visibility →';
+
+    function submit() {
+      err.textContent = '';
+      var raw = input.value.trim();
+      if (!raw) {
+        err.textContent = 'Please enter your store website.';
+        flagError(input);
+        return;
+      }
+      var domain = normalizeDomain(raw);
+      setLoading(btn, true, 'Starting scan…', idle);
+      post(API_TEASER, { domain: domain }, function (e, data) {
+        if (e || !data || !data.scan_id) {
+          err.textContent = e || 'Could not start the scan. Please try again.';
+          setLoading(btn, false, '', idle);
+          return;
+        }
+        renderStage2Polling(root, domain, data.scan_id);
+      });
+    }
+
+    btn.addEventListener('click', submit);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+    input.addEventListener('input', function () { input.classList.remove('rtc-input--err', 'rtc-shake'); err.textContent = ''; });
+  }
+
+  function flagError(input) {
+    input.classList.add('rtc-input--err', 'rtc-shake');
+    try { input.focus(); } catch (e) {}
+    setTimeout(function () { input.classList.remove('rtc-shake'); }, 450);
+  }
+
+  function renderStage2Polling(root, domain, scanId) {
+    var stepDots = SCAN_STEPS.map(function (s, i) {
+      return '<li class="rtc-step' + (i === 0 ? ' rtc-step--active' : '') + '">' +
+        '<span class="rtc-step-dot" aria-hidden="true"></span>' + s + '</li>';
+    }).join('');
+
+    root.innerHTML = [
+      '<div class="rtc-card">',
+      '<div class="rtc-scan-hd">',
+      '<div class="rtc-scan-pulse" aria-hidden="true">' + svgBrand() + '</div>',
+      '<h2 class="rtc-scan-domain"><span class="rtc-sr-only">Scanning </span>' + esc(domain) + '</h2>',
+      '<p class="rtc-scan-tag">Checking 16 AI visibility signals…</p>',
+      '</div>',
+      '<ul class="rtc-steps" id="rtc-steps">' + stepDots + '</ul>',
+      '<div class="rtc-prog-track" id="rtc-pt" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">',
+      '<div class="rtc-prog-fill" id="rtc-pf" style="width:4%"></div></div>',
+      '<p class="rtc-prog-label" id="rtc-pl">0%</p>',
+      '<p class="rtc-sr-only" id="rtc-status" role="status" aria-live="polite"></p>',
+      '</div>'
+    ].join('');
+
+    focusStage(root);
+
+    var progFill  = root.querySelector('#rtc-pf');
+    var progLabel = root.querySelector('#rtc-pl');
+    var progTrack = root.querySelector('#rtc-pt');
+    var statusEl  = root.querySelector('#rtc-status');
+    var stepEls   = root.querySelectorAll('.rtc-step');
+    var attempt   = 0;
+    var stepIdx   = 0;
+
+    function tick() {
+      attempt++;
+      var pct = Math.min(94, 4 + Math.floor(attempt / POLL_MAX * 90));
+      progFill.style.width = pct + '%';
+      progLabel.textContent = pct + '%';
+      progTrack.setAttribute('aria-valuenow', pct);
+
+      var newStepIdx = Math.min(SCAN_STEPS.length - 1, Math.floor(attempt / (POLL_MAX / SCAN_STEPS.length)));
+      if (newStepIdx > stepIdx) {
+        stepEls[stepIdx].className = 'rtc-step rtc-step--done';
+        stepEls[stepIdx].querySelector('.rtc-step-dot').textContent = '✓';
+        stepIdx = newStepIdx;
+        if (stepEls[stepIdx]) stepEls[stepIdx].className = 'rtc-step rtc-step--active';
+        statusEl.textContent = 'Scanning, step ' + (stepIdx + 1) + ' of ' + SCAN_STEPS.length + '… ' + pct + '%';
+      }
+
+      if (attempt > POLL_MAX) {
+        root.innerHTML = '<div class="rtc-card"><p style="color:#dc2626;font-size:14px;text-align:center;margin:0 0 6px">' +
+          'Scan is taking longer than expected.</p><p style="text-align:center;margin:0">' +
+          '<a class="rtc-retry" href="' + window.location.pathname + '">Try again →</a></p></div>';
+        focusStage(root);
+        return;
+      }
+
+      post(API_POLL, { scan_id: scanId }, function (e, data) {
+        if (e || !data) { setTimeout(tick, POLL_INTERVAL); return; }
+        if (data.status === 'complete') {
+          progFill.style.width = '100%';
+          progLabel.textContent = '100%';
+          progTrack.setAttribute('aria-valuenow', 100);
+          statusEl.textContent = 'Scan complete, loading your report.';
+          for (var i = 0; i < stepEls.length; i++) {
+            stepEls[i].className = 'rtc-step rtc-step--done';
+            stepEls[i].querySelector('.rtc-step-dot').textContent = '✓';
+          }
+          setTimeout(function () { renderStage2Teaser(root, domain, scanId, data); }, 400);
+        } else {
+          setTimeout(tick, POLL_INTERVAL);
+        }
+      });
+    }
+
+    setTimeout(tick, POLL_INTERVAL);
+  }
+
+  function gradeHero(info, name, score, tally) {
+    var pfRow = '';
+    if (tally) {
+      var parts = ['<span class="rtc-pass-c">' + pfMark('pass') + tally.pass + ' passed</span>',
+                   '<span class="rtc-fail-c">' + pfMark('fail') + tally.fail + ' to fix</span>'];
+      if (tally.unverified) parts.push('<span class="rtc-warn-c">' + pfMark('warn') + tally.unverified + ' unverified</span>');
+      pfRow = '<div class="rtc-pf-row">' + parts.join('') + '</div>';
+    }
+    return [
+      '<div class="rtc-grade-hero">',
+      '<div class="rtc-grade-col">',
+      '<div class="rtc-grade-dial">',
+      '<svg class="rtc-dial-svg" viewBox="0 0 100 100" aria-hidden="true">',
+      '<circle class="rtc-dial-track" cx="50" cy="50" r="46"></circle>',
+      '<circle class="rtc-dial-fill" cx="50" cy="50" r="46" data-w="' + score + '" style="stroke:' + info.color + '"></circle>',
+      '</svg>',
+      '<div class="rtc-grade-badge' + (info.label.length > 2 ? ' rtc-grade-sm' : '') + '"',
+      ' style="background:' + info.color + ';box-shadow:0 8px 24px ' + info.glow + '" aria-hidden="true">',
+      esc(info.label) + '</div>',
+      '</div>',
+      '<span class="rtc-grade-band" style="background:' + info.color + '"><span class="rtc-sr-only">AI visibility grade: </span>' + esc(info.band) + '</span>',
+      '</div>',
+      '<div class="rtc-grade-info">',
+      '<h2 class="rtc-practice">' + esc(name) + '</h2>',
+      '<p class="rtc-score-num" style="color:' + info.color + '">' + Math.round(score) + '<small> / 100</small></p>',
+      pfRow,
+      '</div></div>'
+    ].join('');
+  }
+
+  function animateBars(root) {
+    var C = 289.03; // circumference of the r=46 score dial
+    var dials = root.querySelectorAll('.rtc-dial-fill');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        for (var i = 0; i < dials.length; i++) {
+          var w = parseFloat(dials[i].getAttribute('data-w')) || 0;
+          if (w < 0) w = 0; if (w > 100) w = 100;
+          dials[i].style.strokeDashoffset = (C * (1 - w / 100)).toFixed(2);
+        }
+      });
+    });
+  }
+
+  function renderStage2Teaser(root, domain, scanId, teaserData) {
+    var grade  = teaserData.grade || 'Not Found';
+    var score  = teaserData.score != null ? teaserData.score : 0;
+    var info   = gradeInfo(grade);
+    var checks = (teaserData.diagnostics && teaserData.diagnostics.checks) || [];
+    var name   = decodeEntities(teaserData.practice_name) || domain;
+
+    var gateTitle = checks.length ? ('Unlock your full ' + checks.length + '-point report') : 'Unlock your full report';
+    var gateSub = 'Get the complete written report sent to your inbox as a PDF.';
+
+    var narrative   = (teaserData.diagnostics && teaserData.diagnostics.narrative) || teaserData.narrative || '';
+    var competitors = (teaserData.diagnostics && teaserData.diagnostics.competitors) || teaserData.competitors || [];
+    var city        = decodeEntities(teaserData.city || (teaserData.diagnostics && teaserData.diagnostics.city) || null);
+
+    root.innerHTML = [
+      '<div class="rtc-card" style="--rtc-color:' + info.color + ';--rtc-glow:' + info.glow + '">',
+      gradeHero(info, name, score, null),
+      renderNarrative(narrative, true),
+      renderCompetitors(competitors, city, namedByAi(teaserData)),
+
+      '<div class="rtc-gate-box">',
+      '<p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#0d9488;">You’re getting access to one of our most exclusive tools FOR FREE</p>',
+      '<h3>' + svgLock() + gateTitle + '</h3>',
+      '<p>' + gateSub + '</p>',
+      '<div class="rtc-name-row">',
+      '<div class="rtc-input-wrap">',
+      '<span class="rtc-input-icon" aria-hidden="true">' + svgUser() + '</span>',
+      '<input id="rtc-fn" class="rtc-input" type="text" autocomplete="given-name" placeholder="First name" aria-label="First name" aria-required="true" required>',
+      '</div>',
+      '<div class="rtc-input-wrap">',
+      '<span class="rtc-input-icon" aria-hidden="true">' + svgUser() + '</span>',
+      '<input id="rtc-ln" class="rtc-input" type="text" autocomplete="family-name" placeholder="Last name" aria-label="Last name" aria-required="true" required>',
+      '</div>',
+      '</div>',
+      '<div class="rtc-input-wrap">',
+      '<span class="rtc-input-icon" aria-hidden="true">' + svgMail() + '</span>',
+      '<input id="rtc-em" class="rtc-input" type="email" autocomplete="email" inputmode="email"',
+      ' placeholder="you@yourstore.com" aria-label="Work email" aria-describedby="rtc-e2" aria-required="true" required>',
+      '</div>',
+      '<div class="rtc-input-wrap">',
+      '<span class="rtc-input-icon" aria-hidden="true">' + svgPhone() + '</span>',
+      '<input id="rtc-ph" class="rtc-input" type="tel" autocomplete="tel" inputmode="tel"',
+      ' placeholder="Phone number" aria-label="Phone number" aria-required="true" required>',
+      '</div>',
+      '<div id="rtc-e2" class="rtc-error" role="alert"></div>',
+      '<button id="rtc-gb" class="rtc-btn" type="button">Unlock full report →</button>',
+      '<p class="rtc-reassure">Required to generate your report. No spam, unsubscribe anytime.</p>',
+      '</div>',
+
+      '</div>'
+    ].join('');
+
+    focusStage(root);
+    animateBars(root);
+
+    var firstInput = root.querySelector('#rtc-fn');
+    var lastInput  = root.querySelector('#rtc-ln');
+    var emailInput = root.querySelector('#rtc-em');
+    var phoneInput = root.querySelector('#rtc-ph');
+    var gateBtn    = root.querySelector('#rtc-gb');
+    var err        = root.querySelector('#rtc-e2');
+    var idle       = 'Unlock full report →';
+    var fields     = [firstInput, lastInput, emailInput, phoneInput];
+
+    function unlock() {
+      err.textContent = '';
+      var first = firstInput.value.trim();
+      var last  = lastInput.value.trim();
+      var email = emailInput.value.trim();
+      var phone = phoneInput.value.trim();
+      if (!first) { err.textContent = 'Please enter your first name.'; flagError(firstInput); return; }
+      if (!last)  { err.textContent = 'Please enter your last name.';  flagError(lastInput);  return; }
+      if (!isValidEmail(email)) {
+        err.textContent = email ? 'That email doesn’t look right, please check it.' : 'Please enter your work email to unlock.';
+        flagError(emailInput);
+        return;
+      }
+      if (phone.replace(/\D/g, '').length < 7) {
+        err.textContent = phone ? 'That phone number doesn’t look right, please check it.' : 'Please enter your phone number.';
+        flagError(phoneInput);
+        return;
+      }
+      setLoading(gateBtn, true, 'Generating your report…', idle);
+      var payload = { scan_id: scanId, email: email, first_name: first, last_name: last, phone: phone };
+      if (teaserData.practice_name) payload.name = teaserData.practice_name;
+      post(API_GATE, payload, function (e, data) {
+        if (e || !data || data.ok === false) {
+          err.textContent = e || 'Something went wrong unlocking your report. Please try again.';
+          setLoading(gateBtn, false, '', idle);
+          return;
+        }
+        renderStage3Report(root, data);
+      });
+    }
+
+    gateBtn.addEventListener('click', unlock);
+    fields.forEach(function (input) {
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') unlock(); });
+      input.addEventListener('input', function () { input.classList.remove('rtc-input--err', 'rtc-shake'); err.textContent = ''; });
+    });
+  }
+
+  function renderStage3Report(root, data) {
+    var grade     = data.grade || 'Not Found';
+    var score     = data.score != null ? data.score : 0;
+    var info      = gradeInfo(grade);
+    var checks    = (data.diagnostics && data.diagnostics.checks) || [];
+    var name      = decodeEntities(data.practice_name) || data.domain || 'Your store';
+    var narrative = data.narrative || '';
+    var competitors = data.competitors || (data.diagnostics && data.diagnostics.competitors) || [];
+    var gaps      = data.gaps || (data.diagnostics && data.diagnostics.gaps) || [];
+    var city      = decodeEntities(data.city || (data.diagnostics && data.diagnostics.city) || null);
+    var shareUrl  = data.report_url || window.location.href;
+
+    var scoreable = checks.filter(function (c) { return c.scoreable !== false; });
+    var passN = scoreable.filter(function (c) { return c.status === 'pass'; }).length;
+    var failN = scoreable.filter(function (c) { return c.status === 'fail'; }).length;
+    var unverN = scoreable.filter(function (c) { return c.status === 'could_not_verify'; }).length;
+
+    var techBlock = checks.length ? [
+      '<details class="rtc-tech">',
+      '<summary><span class="rtc-tech-arrow" aria-hidden="true">&#9656;</span>See the technical details',
+      '<span class="rtc-tech-note">the ' + checks.length + ' point checklist for your web team</span></summary>',
+      '<div class="rtc-tech-body">' + renderChecklist(checks) + '</div>',
+      '</details>'
+    ].join('') : '';
+
+    root.innerHTML = [
+      '<div class="rtc-card" style="--rtc-color:' + info.color + ';--rtc-glow:' + info.glow + '">',
+      gradeHero(info, name, score, { pass: passN, fail: failN, unverified: unverN }),
+      renderNarrative(narrative, true),
+      renderCompetitors(competitors, city, namedByAi(data)),
+      renderGaps(gaps),
+
+      '<div class="rtc-cta-block">',
+      '<h3>Feeling overwhelmed by all this?</h3>',
+      '<p style="margin:0 0 4px;font-weight:700;">We got you.</p>',
+      '<p>Book a call with our team, and we’ll go over your report with you and explain it in plain, simple English.</p>',
+      '<a class="rtc-cta-btn" href="' + BOOK_A_CALL_URL + '" target="_blank" rel="noopener">BOOK A CALL HERE</a>',
+      '</div>',
+
+      '<button class="rtc-share-btn" id="rtc-share-btn" type="button">' + svgShare() + ' Copy shareable link</button>',
+
+      techBlock,
+
+      '</div>'
+    ].join('');
+
+    focusStage(root);
+    animateBars(root);
+
+    var shareBtn = root.querySelector('#rtc-share-btn');
+    shareBtn.addEventListener('click', function () { copyLink(shareBtn, shareUrl); });
+  }
+
+  function copyLink(shareBtn, shareUrl) {
+    function done() {
+      shareBtn.textContent = '✓ Link copied!';
+      shareBtn.className = 'rtc-share-btn copied';
+      setTimeout(function () {
+        shareBtn.innerHTML = svgShare() + ' Copy shareable link';
+        shareBtn.className = 'rtc-share-btn';
+      }, 2500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl).then(done, function () { fallbackCopy(shareUrl, done); });
+    } else {
+      fallbackCopy(shareUrl, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  }
+
+  function renderPublicResult(root, slug) {
+    root.innerHTML = [
+      '<div class="rtc-card">',
+      '<div style="text-align:center;padding:32px 0">',
+      '<div class="rtc-scan-pulse" style="margin:0 auto 14px" aria-hidden="true">' + svgBrand() + '</div>',
+      '<p style="color:#64748b;font-size:14px">Loading report…</p>',
+      '</div></div>'
+    ].join('');
+
+    post(API_RESULT, { slug: slug }, function (e, data) {
+      if (e || !data || data.detail) {
+        root.innerHTML = '<div class="rtc-card"><p style="color:#dc2626;text-align:center;font-size:14px;margin:0 0 6px">Report not found or expired.</p>' +
+          '<p style="text-align:center;margin:0"><a class="rtc-retry" href="' + window.location.pathname + '">Run a new scan →</a></p></div>';
+        focusStage(root);
+        return;
+      }
+      renderStage3Report(root, {
+        grade: data.grade,
+        score: data.score,
+        practice_name: data.practice_name,
+        domain: data.domain,
+        city: data.city || null,
+        narrative: data.narrative || null,
+        competitors: data.competitors || [],
+        gaps: data.gaps || (data.diagnostics && data.diagnostics.gaps) || [],
+        diagnostics: { checks: data.checks || (data.diagnostics && data.diagnostics.checks) || [] },
+        report_url: window.location.href
+      });
+    });
+  }
+
+  function boot() {
+    var root = document.getElementById('rtc-ai-scanner');
+    if (!root) {
+      root = document.createElement('div');
+      root.id = 'rtc-ai-scanner';
+      document.body.appendChild(root);
+    }
+
+    if (!document.getElementById('rtc-ai-scanner-css')) {
+      var style = document.createElement('style');
+      style.id = 'rtc-ai-scanner-css';
+      style.textContent = CSS;
+      document.head.appendChild(style);
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var slug   = params.get('r');
+    if (slug) { renderPublicResult(root, slug); }
+    else      { renderStage1(root); }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+})();
+
+</script>
+</body>
+</html>

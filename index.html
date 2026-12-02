@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ramiro Morales · AI Systems Architect</title>
-<meta name="description" content="Five live demos of AI operations systems by Ramiro Morales. Ads, sales calls, lead follow-up, social media and client health, all running on fictional data.">
+<meta name="description" content="Six live demos of AI systems by Ramiro Morales. AI search ranking, ads, sales calls, lead follow-up, social media and client health, all running on fictional data.">
 <meta name="theme-color" content="#07080a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ramiro Morales · AI Systems Architect">
-<meta property="og:description" content="Five live demos of AI operations systems. Open any of them, no login needed.">
+<meta property="og:description" content="Six live demos of AI systems. Open any of them, no login needed.">
 <meta property="og:url" content="https://ramirodata.github.io/">
 <meta property="og:image" content="https://ramirodata.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307080a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23c6f24e'%3ERM%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/meta.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="assets/ranking.jpg" as="image" fetchpriority="high">
 <style>
 @font-face{font-family:"Archivo";src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(assets/fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
 
 /* Shape system: frames 28px outer / 20px inner, list rows 18px, buttons full pill. */
 :root{
-  --bg:#07080a;--text:#eceee8;--muted:#949a90;--dim:#61675e;
+  --bg:#07080a;--text:#eceee8;--muted:#949a90;--dim:#7a8077;
   --line:rgba(236,238,232,.08);--line-2:rgba(236,238,232,.15);
   --acc:#c6f24e;--acc-ink:#10130a;
   --ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
@@ -56,12 +56,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opac
   -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(900px 520px at 78% 34%,rgba(198,242,78,.07),transparent 70%),radial-gradient(700px 600px at 8% 90%,rgba(236,238,232,.035),transparent 70%)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;padding-top:12px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;padding-top:6px}
 
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);
   padding:7px 14px 7px 12px;border:1px solid rgba(198,242,78,.28);border-radius:999px;background:rgba(198,242,78,.05)}
 .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(198,242,78,.15)}
-h1{margin-top:22px;font-weight:720;font-stretch:125%;letter-spacing:-.045em;line-height:.9;font-size:clamp(44px,4.6vw,76px)}
+h1{margin-top:16px;font-weight:720;font-stretch:125%;letter-spacing:-.045em;line-height:.9;font-size:clamp(44px,4.6vw,76px)}
 h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
 h1 .line span{display:block}
 .js h1 .line span{transform:translateY(105%)}
@@ -69,10 +69,10 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
 .sub{margin-top:18px;max-width:40ch;font-size:clamp(17px,1.35vw,20px);line-height:1.45;color:var(--muted)}
 .sub strong{color:var(--text);font-weight:560}
 
-.list-head{margin:22px 0 8px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--dim)}
+.list-head{margin:16px 0 6px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--dim)}
 .list-head span:first-child{color:var(--muted)}
-.demos{display:grid;gap:4px}
-.demo{position:relative;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:10px 16px;border-radius:18px;border:1px solid transparent;overflow:hidden;
+.demos{display:grid;gap:2px}
+.demo{position:relative;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:8px 16px;border-radius:18px;border:1px solid transparent;overflow:hidden;
   transition:background-color .3s ease,border-color .3s ease,transform .16s var(--ease-out)}
 .demo::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s ease;
   background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(198,242,78,.09),transparent 70%)}
@@ -124,7 +124,6 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
 .bento{margin-top:56px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
 .tile{display:flex;grid-column:span 2}
 .tile--a{grid-column:span 4;grid-row:span 2}
-.tile--d,.tile--e{grid-column:span 3}
 .tile .shell{flex:1;display:flex;padding:7px;position:relative;transition:border-color .3s ease,transform .16s var(--ease-out)}
 .tile .shell::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;
   background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(198,242,78,.16),transparent 65%)}
@@ -165,7 +164,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1100px){.hero-grid{gap:40px}.demo-desc{font-size:13.5px}}
-@media (min-width:901px) and (max-height:760px){h1{font-size:clamp(40px,3.8vw,60px)}.sub{font-size:16px}}
+@media (min-width:901px) and (max-height:820px){h1{font-size:clamp(40px,3.8vw,60px)}.sub{font-size:16px}}
 @media (max-width:900px){
   .wrap{padding:0 20px}
   .hero{min-height:auto;padding-bottom:40px}
@@ -201,6 +200,10 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 
       <div class="list-head" data-in style="--d:520ms"><span>Live demos</span><span>Fictional data, no login</span></div>
       <div class="demos" id="demo-list">
+        <a class="demo" data-in style="--d:540ms" href="demos/ranking/" target="_blank" rel="noopener" data-path="ranking">
+          <span><span class="demo-name">AI Ranking System</span><span class="demo-desc">Scores how easy it is for ChatGPT and Gemini to find and recommend an online store.</span></span>
+          <span class="demo-go" aria-hidden="true">↗</span><span class="demo-timer" aria-hidden="true"></span>
+        </a>
         <a class="demo" data-in style="--d:580ms" href="demos/meta/" target="_blank" rel="noopener" data-path="meta">
           <span><span class="demo-name">Meta Ads Police</span><span class="demo-desc">Tracks every Facebook and Instagram ad dollar to booked, showed and closed patients.</span></span>
           <span class="demo-go" aria-hidden="true">↗</span><span class="demo-timer" aria-hidden="true"></span>
@@ -227,9 +230,10 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
     <div class="stage" data-in style="--d:360ms">
       <div class="screen" id="screen">
         <div class="shell"><div class="core">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">ramirodata.github.io/demos/<b id="url-path">meta</b>/</span></div>
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">ramirodata.github.io/demos/<b id="url-path">ranking</b>/</span></div>
           <div class="view" id="view">
-            <img class="shot on" src="assets/meta.jpg" alt="Meta Ads Police: spend, cost per lead, cost per booked patient and return on ad spend" width="1600" height="1000" fetchpriority="high">
+            <img class="shot on" src="assets/ranking.jpg" alt="AI Ranking System: a free scan that grades how visible an online store is to AI assistants" width="1600" height="1000" fetchpriority="high">
+            <img class="shot" src="assets/meta.jpg" alt="Meta Ads Police: spend, cost per lead, cost per booked patient and return on ad spend" width="1600" height="1000">
             <img class="shot" src="assets/calls.jpg" alt="Call Assessments: every sales call with a score, a grade and its top weakness" width="1600" height="1000">
             <img class="shot" src="assets/social.jpg" alt="Social Media Dashboard: posts, accounts and views across six networks" width="1600" height="1000">
             <img class="shot" src="assets/followup.jpg" alt="ISA Follow-up Police: share of new leads called within 5 minutes, by clinic" width="1600" height="1000">
@@ -239,8 +243,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
         </div></div>
       </div>
       <div class="caption">
-        <span class="caption-name">Now showing <b id="cap-name">Meta Ads Police</b></span>
-        <a class="btn" id="cta" href="demos/meta/" target="_blank" rel="noopener">Open demo <i aria-hidden="true">↗</i></a>
+        <span class="caption-name">Now showing <b id="cap-name">AI Ranking System</b></span>
+        <a class="btn" id="cta" href="demos/ranking/" target="_blank" rel="noopener">Open demo <i aria-hidden="true">↗</i></a>
       </div>
     </div>
   </div>
@@ -248,26 +252,30 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 
 <section class="gallery" id="demos" aria-labelledby="g-title">
   <div class="wrap">
-    <h2 id="g-title" data-in>All five, side by side</h2>
+    <h2 id="g-title" data-in>All six, side by side</h2>
     <p class="lead" data-in style="--d:80ms">Each one runs entirely in your browser with made-up numbers. Click around, change filters, nothing leaves the page.</p>
     <div class="bento">
-      <a class="tile tile--a" data-in style="--d:0ms" href="demos/meta/" target="_blank" rel="noopener">
+      <a class="tile tile--a" data-in style="--d:0ms" href="demos/ranking/" target="_blank" rel="noopener">
+        <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/ranking.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
+        <div class="tile-meta"><span class="tile-name">AI Ranking System</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
+      </a>
+      <a class="tile" data-in style="--d:90ms" href="demos/meta/" target="_blank" rel="noopener">
         <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/meta.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
         <div class="tile-meta"><span class="tile-name">Meta Ads Police</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
       </a>
-      <a class="tile tile--b" data-in style="--d:90ms" href="demos/calls/" target="_blank" rel="noopener">
+      <a class="tile tile--b" data-in style="--d:180ms" href="demos/calls/" target="_blank" rel="noopener">
         <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/calls.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
         <div class="tile-meta"><span class="tile-name">Call Assessments</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
       </a>
-      <a class="tile tile--c" data-in style="--d:180ms" href="demos/social/" target="_blank" rel="noopener">
+      <a class="tile tile--c" data-in style="--d:0ms" href="demos/social/" target="_blank" rel="noopener">
         <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/social.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
         <div class="tile-meta"><span class="tile-name">Social Media Dashboard</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
       </a>
-      <a class="tile tile--d" data-in style="--d:0ms" href="demos/followup/" target="_blank" rel="noopener">
+      <a class="tile tile--d" data-in style="--d:90ms" href="demos/followup/" target="_blank" rel="noopener">
         <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/followup.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
         <div class="tile-meta"><span class="tile-name">ISA Follow-up Police</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
       </a>
-      <a class="tile tile--e" data-in style="--d:90ms" href="demos/operations/" target="_blank" rel="noopener">
+      <a class="tile tile--e" data-in style="--d:180ms" href="demos/operations/" target="_blank" rel="noopener">
         <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/operations.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
         <div class="tile-meta"><span class="tile-name">Ramiro's Test Company Police</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
       </a>
