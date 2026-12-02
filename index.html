@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramiro Morales · AI Systems Architect</title>
+<meta name="description" content="Five live demos of AI operations systems by Ramiro Morales. Ads, sales calls, lead follow-up, social media and client health, all running on fictional data.">
+<meta name="theme-color" content="#07080a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ramiro Morales · AI Systems Architect">
+<meta property="og:description" content="Five live demos of AI operations systems. Open any of them, no login needed.">
+<meta property="og:url" content="https://ramirodata.github.io/">
+<meta property="og:image" content="https://ramirodata.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307080a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23c6f24e'%3ERM%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/meta.jpg" as="image" fetchpriority="high">
+<style>
+@font-face{font-family:"Archivo";src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+
+/* Shape system: frames 28px outer / 20px inner, list rows 18px, buttons full pill. */
+:root{
+  --bg:#07080a;--text:#eceee8;--muted:#949a90;--dim:#61675e;
+  --line:rgba(236,238,232,.08);--line-2:rgba(236,238,232,.15);
+  --acc:#c6f24e;--acc-ink:#10130a;
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
+  --display:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{font-family:var(--display);color:var(--text);background:var(--bg);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--acc);color:var(--acc-ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* Film grain on a fixed layer so it never repaints while scrolling. */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.wrap{max-width:1400px;margin:0 auto;padding:0 40px}
+
+/* ---------- Header ---------- */
+.top{position:relative;z-index:2;height:76px;display:flex;align-items:center;justify-content:space-between}
+.mark{display:flex;align-items:center;gap:12px;font-weight:650;font-stretch:112%;letter-spacing:-.01em}
+.mark b{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink);font-size:13px;font-weight:800;font-stretch:125%}
+.top nav{display:flex;gap:6px}
+.pill-link{font-size:14px;color:var(--muted);padding:8px 14px;border-radius:999px;transition:color .2s ease,background-color .2s ease}
+.pill-link:hover{color:var(--text);background:rgba(236,238,232,.06)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;isolation:isolate;min-height:100dvh;padding-bottom:72px;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%;z-index:-1;
+  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 520px at 78% 34%,rgba(198,242,78,.07),transparent 70%),radial-gradient(700px 600px at 8% 90%,rgba(236,238,232,.035),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;padding-top:12px}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);
+  padding:7px 14px 7px 12px;border:1px solid rgba(198,242,78,.28);border-radius:999px;background:rgba(198,242,78,.05)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(198,242,78,.15)}
+h1{margin-top:22px;font-weight:720;font-stretch:125%;letter-spacing:-.045em;line-height:.9;font-size:clamp(44px,4.6vw,76px)}
+h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .line span{display:block}
+.js h1 .line span{transform:translateY(105%)}
+h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,238,232,.85)}
+.sub{margin-top:18px;max-width:40ch;font-size:clamp(17px,1.35vw,20px);line-height:1.45;color:var(--muted)}
+.sub strong{color:var(--text);font-weight:560}
+
+.list-head{margin:22px 0 8px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--dim)}
+.list-head span:first-child{color:var(--muted)}
+.demos{display:grid;gap:4px}
+.demo{position:relative;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:10px 16px;border-radius:18px;border:1px solid transparent;overflow:hidden;
+  transition:background-color .3s ease,border-color .3s ease,transform .16s var(--ease-out)}
+.demo::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(198,242,78,.09),transparent 70%)}
+.demo:active{transform:scale(.985)}
+.demo.active{background:rgba(236,238,232,.035);border-color:var(--line-2)}
+.demo.active::before{opacity:1}
+.demo-name{display:block;font-size:18px;font-weight:640;font-stretch:112%;letter-spacing:-.015em;line-height:1.25}
+.demo-desc{display:block;margin-top:3px;font-size:14px;line-height:1.4;color:var(--muted)}
+.demo-go{width:38px;height:38px;border-radius:999px;display:grid;place-items:center;font-size:16px;border:1px solid var(--line-2);color:var(--muted);
+  transition:background-color .3s ease,color .3s ease,border-color .3s ease,transform .3s var(--ease-out)}
+.demo.active .demo-go{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+@media (hover:hover) and (pointer:fine){.demo:hover .demo-go{transform:translate(2px,-2px) scale(1.05)}}
+.demo-timer{position:absolute;left:16px;right:16px;bottom:0;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;opacity:.7}
+.demo.active.cycling .demo-timer{animation:timer 5s linear forwards}
+.demos:hover .demo-timer{animation-play-state:paused!important}
+@keyframes timer{to{transform:scaleX(1)}}
+
+/* Preview screen (desktop) */
+.stage{position:sticky;top:24px;perspective:1600px}
+.screen{transform-style:preserve-3d;will-change:transform}
+.shell{padding:8px;border-radius:28px;background:linear-gradient(180deg,rgba(236,238,232,.07),rgba(236,238,232,.02));border:1px solid var(--line);
+  box-shadow:0 50px 120px -50px rgba(0,0,0,.9),0 30px 80px -60px rgba(198,242,78,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.core{position:relative;border-radius:20px;overflow:hidden;background:#0c0d10;box-shadow:inset 0 1px 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:14px;height:40px;padding:0 16px;border-bottom:1px solid var(--line);background:#0e0f12}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(236,238,232,.14)}
+.url{flex:1;font-family:var(--mono);font-size:12px;color:var(--dim);background:rgba(236,238,232,.04);border-radius:999px;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.url b{color:var(--muted);font-weight:500}
+.view{position:relative;aspect-ratio:16/10;overflow:hidden}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.035);filter:blur(10px);
+  transition:opacity .55s var(--ease-out),transform .9s var(--ease-out),filter .55s var(--ease-out)}
+.shot.on{opacity:1;transform:none;filter:none}
+.sweep{position:absolute;left:0;right:0;top:0;height:30%;pointer-events:none;opacity:0;
+  background:linear-gradient(to bottom,transparent,rgba(198,242,78,.10) 85%,rgba(198,242,78,.55) 99%,transparent);}
+.view.scan .sweep{animation:sweep .9s var(--ease-io)}
+@keyframes sweep{0%{opacity:1;transform:translateY(-100%)}100%{opacity:0;transform:translateY(340%)}}
+.caption{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;padding:0 6px}
+.caption-name{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.caption-name b{color:var(--text);font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 20px;border-radius:999px;background:var(--text);color:#0a0b0c;font-weight:620;font-size:15px;font-stretch:108%;white-space:nowrap;
+  transition:transform .16s var(--ease-out),background-color .25s ease}
+.btn i{font-style:normal;width:34px;height:34px;border-radius:999px;display:grid;place-items:center;background:#0a0b0c;color:var(--acc);transition:transform .35s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--acc)}.btn:hover i{transform:translate(2px,-1px) scale(1.06)}}
+
+/* ---------- Gallery ---------- */
+.gallery{position:relative;padding:120px 0 140px}
+.gallery h2{font-weight:700;font-stretch:118%;letter-spacing:-.035em;line-height:1;font-size:clamp(34px,4.2vw,60px)}
+.gallery .lead{margin-top:16px;max-width:52ch;color:var(--muted);font-size:17px}
+.bento{margin-top:56px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.tile{display:flex;grid-column:span 2}
+.tile--a{grid-column:span 4;grid-row:span 2}
+.tile--d,.tile--e{grid-column:span 3}
+.tile .shell{flex:1;display:flex;padding:7px;position:relative;transition:border-color .3s ease,transform .16s var(--ease-out)}
+.tile .shell::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(198,242,78,.16),transparent 65%)}
+.tile:hover .shell::before{opacity:1}
+.tile .core{flex:1;display:flex;flex-direction:column;position:relative;z-index:1}
+.tile-shot{position:relative;flex:1;min-height:190px;overflow:hidden;transition:clip-path 1.1s var(--ease-io)}
+.js .tile-shot{clip-path:inset(0 0 100% 0)}
+.tile.in .tile-shot{clip-path:inset(0 0 0 0)}
+.tile-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform 1.4s var(--ease-out)}
+.js .tile-shot img{transform:scale(1.08)}
+.tile.in .tile-shot img{transform:scale(1)}
+@media (hover:hover) and (pointer:fine){.tile:hover .tile-shot img{transform:scale(1.035) translateY(-1.5%)}}
+.tile-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-top:1px solid var(--line)}
+.tile-name{font-weight:640;font-stretch:112%;letter-spacing:-.01em}
+.tile-go{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap;transition:color .25s ease}
+.tile-go i{font-style:normal;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;border:1px solid var(--line-2);transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .3s var(--ease-out)}
+.tile:hover .tile-go{color:var(--text)}
+.tile:hover .tile-go i{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);transform:translate(1px,-1px)}
+.tile:active .shell{transform:scale(.99)}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:40px 0 48px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.foot p{color:var(--dim);font-size:14px}
+.foot p b{color:var(--text);font-weight:600}
+.foot nav{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ---------- Entry choreography ---------- */
+/* Hidden states only apply when JS runs, so a script failure can never blank the page. */
+.js [data-in]{opacity:0;transform:translateY(18px);filter:blur(8px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out),filter .9s var(--ease-out);transition-delay:var(--d,0ms)}
+.ready .hero [data-in],.js .in[data-in]{opacity:1;transform:none;filter:none}
+.ready h1 .line span{transform:none;transition:transform 1.1s var(--ease-out);transition-delay:var(--d,0ms)}
+
+@media (prefers-reduced-motion:reduce){
+  [data-in],h1 .line span,.shot,.tile-shot,.tile-shot img{transition:opacity .2s ease!important;transform:none!important;filter:none!important;clip-path:none!important}
+  .sweep,.demo-timer{display:none}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){.hero-grid{gap:40px}.demo-desc{font-size:13.5px}}
+@media (min-width:901px) and (max-height:760px){h1{font-size:clamp(40px,3.8vw,60px)}.sub{font-size:16px}}
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  .hero{min-height:auto;padding-bottom:40px}
+  .hero-grid{grid-template-columns:1fr;padding-top:12px}
+  .stage{display:none}
+  .demo-timer{display:none}
+  .demo{padding:14px 12px}
+  .gallery{padding:72px 0 88px}
+  .bento{grid-template-columns:1fr;gap:14px;margin-top:36px}
+  .tile,.tile--a,.tile--d,.tile--e{grid-column:auto;grid-row:auto}
+  .tile-shot{aspect-ratio:16/10;flex:none}
+  .top nav .pill-link:first-child{display:none}
+}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="mark" href="./" aria-label="Ramiro Morales, home"><b>RM</b>Ramiro Morales</a>
+  <nav aria-label="Links">
+    <a class="pill-link" href="#demos">All demos</a>
+    <a class="pill-link" href="https://github.com/ramirodata" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="name">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" data-in style="--d:80ms"><i></i><span id="role">AI Systems Architect</span></p>
+      <h1 id="name"><span class="line"><span style="--d:160ms">Ramiro</span></span><span class="line"><span style="--d:280ms">Morales</span></span></h1>
+      <p class="sub" data-in style="--d:420ms">I design AI systems that <strong>watch a business around the clock</strong> and tell people what needs attention.</p>
+
+      <div class="list-head" data-in style="--d:520ms"><span>Live demos</span><span>Fictional data, no login</span></div>
+      <div class="demos" id="demo-list">
+        <a class="demo" data-in style="--d:580ms" href="demos/meta/" target="_blank" rel="noopener" data-path="meta">
+          <span><span class="demo-name">Meta Ads Police</span><span class="demo-desc">Tracks every Facebook and Instagram ad dollar to booked, showed and closed patients.</span></span>
+          <span class="demo-go" aria-hidden="true">↗</span><span class="demo-timer" aria-hidden="true"></span>
+        </a>
+        <a class="demo" data-in style="--d:640ms" href="demos/calls/" target="_blank" rel="noopener" data-path="calls">
+          <span><span class="demo-name">Call Assessments</span><span class="demo-desc">Scores every sales call on a 4-step checklist and names the one reason it didn't close.</span></span>
+          <span class="demo-go" aria-hidden="true">↗</span><span class="demo-timer" aria-hidden="true"></span>
+        </a>
+        <a class="demo" data-in style="--d:700ms" href="demos/social/" target="_blank" rel="noopener" data-path="social">
+          <span><span class="demo-name">Social Media Dashboard</span><span class="demo-desc">Puts every post from six social networks in one place and suggests what to make next.</span></span>
+          <span class="demo-go" aria-hidden="true">↗</span><span class="demo-timer" aria-hidden="true"></span>
+        </a>
+        <a class="demo" data-in style="--d:760ms" href="demos/followup/" target="_blank" rel="noopener" data-path="followup">
+          <span><span class="demo-name">ISA Follow-up Police</span><span class="demo-desc">Makes sure every new lead gets a call within 5 minutes and shows who is slow.</span></span>
+          <span class="demo-go" aria-hidden="true">↗</span><span class="demo-timer" aria-hidden="true"></span>
+        </a>
+        <a class="demo" data-in style="--d:820ms" href="demos/operations/" target="_blank" rel="noopener" data-path="operations">
+          <span><span class="demo-name">Ramiro's Test Company Police</span><span class="demo-desc">Finds the at-risk clients that automated alerts flagged but nobody on the team acted on.</span></span>
+          <span class="demo-go" aria-hidden="true">↗</span><span class="demo-timer" aria-hidden="true"></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="stage" data-in style="--d:360ms">
+      <div class="screen" id="screen">
+        <div class="shell"><div class="core">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">ramirodata.github.io/demos/<b id="url-path">meta</b>/</span></div>
+          <div class="view" id="view">
+            <img class="shot on" src="assets/meta.jpg" alt="Meta Ads Police: spend, cost per lead, cost per booked patient and return on ad spend" width="1600" height="1000" fetchpriority="high">
+            <img class="shot" src="assets/calls.jpg" alt="Call Assessments: every sales call with a score, a grade and its top weakness" width="1600" height="1000">
+            <img class="shot" src="assets/social.jpg" alt="Social Media Dashboard: posts, accounts and views across six networks" width="1600" height="1000">
+            <img class="shot" src="assets/followup.jpg" alt="ISA Follow-up Police: share of new leads called within 5 minutes, by clinic" width="1600" height="1000">
+            <img class="shot" src="assets/operations.jpg" alt="Company Police: red-flag clients and whether the team followed up" width="1600" height="1000">
+            <span class="sweep" aria-hidden="true"></span>
+          </div>
+        </div></div>
+      </div>
+      <div class="caption">
+        <span class="caption-name">Now showing <b id="cap-name">Meta Ads Police</b></span>
+        <a class="btn" id="cta" href="demos/meta/" target="_blank" rel="noopener">Open demo <i aria-hidden="true">↗</i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="demos" aria-labelledby="g-title">
+  <div class="wrap">
+    <h2 id="g-title" data-in>All five, side by side</h2>
+    <p class="lead" data-in style="--d:80ms">Each one runs entirely in your browser with made-up numbers. Click around, change filters, nothing leaves the page.</p>
+    <div class="bento">
+      <a class="tile tile--a" data-in style="--d:0ms" href="demos/meta/" target="_blank" rel="noopener">
+        <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/meta.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
+        <div class="tile-meta"><span class="tile-name">Meta Ads Police</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
+      </a>
+      <a class="tile tile--b" data-in style="--d:90ms" href="demos/calls/" target="_blank" rel="noopener">
+        <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/calls.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
+        <div class="tile-meta"><span class="tile-name">Call Assessments</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
+      </a>
+      <a class="tile tile--c" data-in style="--d:180ms" href="demos/social/" target="_blank" rel="noopener">
+        <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/social.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
+        <div class="tile-meta"><span class="tile-name">Social Media Dashboard</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
+      </a>
+      <a class="tile tile--d" data-in style="--d:0ms" href="demos/followup/" target="_blank" rel="noopener">
+        <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/followup.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
+        <div class="tile-meta"><span class="tile-name">ISA Follow-up Police</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
+      </a>
+      <a class="tile tile--e" data-in style="--d:90ms" href="demos/operations/" target="_blank" rel="noopener">
+        <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/operations.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
+        <div class="tile-meta"><span class="tile-name">Ramiro's Test Company Police</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p><b>Ramiro Morales</b> &nbsp;AI Systems Architect. Every number on this site is fictional.</p>
+    <nav aria-label="Elsewhere">
+      <a class="pill-link" href="https://github.com/ramirodata/agent-ops-playbook" target="_blank" rel="noopener">Agent ops playbook ↗</a>
+      <a class="pill-link" href="https://github.com/ramirodata" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* Entry: wait for the display font so the headline does not reflow mid-animation. */
+  const start = () => document.body.classList.add("ready");
+  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]).then(() => requestAnimationFrame(start));
+
+  /* Role line decodes once, like a system coming online. Mono font, so width never jumps. */
+  const role = document.getElementById("role");
+  if (!reduce) {
+    const final = role.textContent, glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>_#";
+    let frame = 0;
+    const tick = () => {
+      const done = Math.floor(frame / 2);
+      role.textContent = [...final].map((c, i) => c === " " || i < done ? c : glyphs[(Math.random() * glyphs.length) | 0]).join("");
+      if (done < final.length) { frame++; setTimeout(tick, 34); } else role.textContent = final;
+    };
+    setTimeout(tick, 300);
+  }
+
+  /* Scroll reveals for the gallery. */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -12% 0px" });
+  document.querySelectorAll(".gallery [data-in]").forEach(el => io.observe(el));
+
+  /* Cursor spotlight on rows and tiles (per element, so no parent-wide style recalc). */
+  if (finePointer) document.querySelectorAll(".demo, .tile .shell").forEach(el => {
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", e.clientX - r.left + "px");
+      el.style.setProperty("--my", e.clientY - r.top + "px");
+    });
+  });
+
+  /* Demo index drives the preview screen. Auto-advances until someone takes over. */
+  const rows = [...document.querySelectorAll(".demo")];
+  const shots = [...document.querySelectorAll(".shot")];
+  const view = document.getElementById("view"), cta = document.getElementById("cta");
+  const urlPath = document.getElementById("url-path"), capName = document.getElementById("cap-name");
+  let active = -1;
+  const setActive = (i, cycling) => {
+    rows.forEach((r, k) => r.classList.toggle("cycling", k === i && cycling));
+    if (i === active) return;
+    active = i;
+    rows.forEach((r, k) => r.classList.toggle("active", k === i));
+    shots.forEach((s, k) => s.classList.toggle("on", k === i));
+    urlPath.textContent = rows[i].dataset.path;
+    capName.textContent = rows[i].querySelector(".demo-name").textContent;
+    cta.href = rows[i].getAttribute("href");
+    view.classList.remove("scan"); void view.offsetWidth; view.classList.add("scan");
+  };
+  const desktop = matchMedia("(min-width: 901px)");
+  let auto = !reduce && desktop.matches;
+  setActive(0, auto);
+  rows.forEach((r, i) => {
+    r.addEventListener("pointerenter", () => { auto = false; setActive(i, false); });
+    r.addEventListener("focus", () => { auto = false; setActive(i, false); });
+    r.querySelector(".demo-timer").addEventListener("animationend", () => { if (auto) setActive((i + 1) % rows.length, true); });
+  });
+  document.getElementById("demo-list").addEventListener("pointerleave", () => {
+    if (reduce || !desktop.matches) return;
+    auto = true; rows[active].classList.remove("cycling"); void rows[active].offsetWidth; rows[active].classList.add("cycling");
+  });
+
+  /* Screen tilt: spring-like lerp toward the pointer, loop stops once settled. */
+  const screen = document.getElementById("screen"), stage = screen.parentElement;
+  if (finePointer && !reduce) {
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const step = () => {
+      x += (tx - x) * .08; y += (ty - y) * .08;
+      screen.style.transform = `rotateX(${y.toFixed(3)}deg) rotateY(${x.toFixed(3)}deg)`;
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > .01 ? requestAnimationFrame(step) : 0;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+    stage.addEventListener("pointermove", e => {
+      const r = stage.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - .5) * 7; ty = -((e.clientY - r.top) / r.height - .5) * 5; kick();
+    });
+    stage.addEventListener("pointerleave", () => { tx = ty = 0; kick(); });
+  }
+
+  /* Neural field: drifting nodes, links by distance, and signals that hop node to node. */
+  const cv = document.getElementById("field"), ctx = cv.getContext("2d"), hero = cv.parentElement;
+  const LINK = 150, LINK2 = LINK * LINK;
+  let W = 0, H = 0, nodes = [], pulses = [], visible = true, raf = 0, last = 0, spawnAt = 0;
+  const mouse = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4 };
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(130, (W * H) / 11000));
+    nodes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22, r: Math.random() * 1.3 + .5 }));
+    pulses = [];
+  };
+  const nearest = (i, skip) => {
+    let best = -1, bd = LINK2;
+    for (let j = 0; j < nodes.length; j++) {
+      if (j === i || j === skip) continue;
+      const dx = nodes[j].x - nodes[i].x, dy = nodes[j].y - nodes[i].y, d = dx * dx + dy * dy;
+      if (d < bd && Math.random() > .35) { bd = d; best = j; }
+    }
+    return best;
+  };
+  const draw = (t) => {
+    const dt = Math.min(48, t - last || 16) / 16.67; last = t;
+    ctx.clearRect(0, 0, W, H);
+    mouse.x += (mouse.tx - mouse.x) * .1; mouse.y += (mouse.ty - mouse.y) * .1;
+    for (const p of nodes) {
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.x < -20) p.x = W + 20; else if (p.x > W + 20) p.x = -20;
+      if (p.y < -20) p.y = H + 20; else if (p.y > H + 20) p.y = -20;
+      const dx = mouse.x - p.x, dy = mouse.y - p.y, d2 = dx * dx + dy * dy;
+      if (d2 < 40000) { p.x += dx * .004 * dt; p.y += dy * .004 * dt; }
+    }
+    // ponytail: O(n²) link scan, fine at <=130 nodes; use a spatial grid if the count grows.
+    ctx.lineWidth = 1;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+        if (d2 < LINK2) {
+          ctx.strokeStyle = `rgba(236,238,232,${(1 - Math.sqrt(d2) / LINK) * .16})`;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      const mx = mouse.x - a.x, my = mouse.y - a.y, md = mx * mx + my * my;
+      if (md < 32400) {
+        ctx.strokeStyle = `rgba(198,242,78,${(1 - Math.sqrt(md) / 180) * .45})`;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+    }
+    ctx.fillStyle = "rgba(236,238,232,.55)";
+    for (const p of nodes) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
+    if (t > spawnAt && pulses.length < 14) {
+      const a = (Math.random() * nodes.length) | 0, b = nearest(a, -1);
+      if (b >= 0) pulses.push({ a, b, p: 0, s: .018 + Math.random() * .02, hops: 0 });
+      spawnAt = t + 260 + Math.random() * 380;
+    }
+    for (let k = pulses.length - 1; k >= 0; k--) {
+      const q = pulses[k], A = nodes[q.a], B = nodes[q.b];
+      q.p += q.s * dt;
+      const x = A.x + (B.x - A.x) * Math.min(q.p, 1), y = A.y + (B.y - A.y) * Math.min(q.p, 1);
+      ctx.strokeStyle = "rgba(198,242,78,.5)";
+      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(x, y); ctx.stroke();
+      ctx.fillStyle = "rgba(198,242,78,.18)"; ctx.beginPath(); ctx.arc(x, y, 6, 0, 6.283); ctx.fill();
+      ctx.fillStyle = "#c6f24e"; ctx.beginPath(); ctx.arc(x, y, 1.9, 0, 6.283); ctx.fill();
+      if (q.p >= 1) {
+        const next = q.hops < 5 && Math.random() < .72 ? nearest(q.b, q.a) : -1;
+        if (next >= 0) { q.a = q.b; q.b = next; q.p = 0; q.hops++; } else pulses.splice(k, 1);
+      }
+    }
+    if (visible && !reduce) raf = requestAnimationFrame(draw); else raf = 0;
+  };
+  const run = () => { if (!raf && visible && !reduce) raf = requestAnimationFrame(draw); };
+  size();
+  if (reduce) draw(0); else run();
+  addEventListener("resize", () => { size(); if (reduce) draw(0); }, { passive: true });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting && !document.hidden; run(); }).observe(hero);
+  document.addEventListener("visibilitychange", () => { visible = !document.hidden; run(); });
+  hero.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); mouse.tx = e.clientX - r.left; mouse.ty = e.clientY - r.top; });
+  hero.addEventListener("pointerleave", () => { mouse.tx = mouse.ty = -1e4; });
+})();
+</script>
+</body>
+</html>
