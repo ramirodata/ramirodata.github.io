@@ -36,9 +36,7 @@ img{display:block;max-width:100%}
 ::selection{background:var(--acc);color:var(--acc-ink)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 
-/* Film grain on a fixed layer so it never repaints while scrolling. */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.06;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
 
 .wrap{max-width:1400px;margin:0 auto;padding:0 40px}
 
@@ -51,11 +49,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opac
 .pill-link:hover{color:var(--text);background:rgba(236,238,232,.06)}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;isolation:isolate;min-height:100dvh;padding-bottom:72px;overflow:hidden}
+.hero{position:relative;isolation:isolate;min-height:calc(100dvh - 76px);padding-bottom:24px;overflow:hidden}
 #field{position:absolute;inset:0;width:100%;height:100%;z-index:-1;
   -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(900px 520px at 78% 34%,rgba(198,242,78,.07),transparent 70%),radial-gradient(700px 600px at 8% 90%,rgba(236,238,232,.035),transparent 70%)}
+
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;padding-top:6px}
 
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);
@@ -117,40 +114,6 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
 .btn:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.btn:hover{background:var(--acc)}.btn:hover i{transform:translate(2px,-1px) scale(1.06)}}
 
-/* ---------- Gallery ---------- */
-.gallery{position:relative;padding:120px 0 140px}
-.gallery h2{font-weight:700;font-stretch:118%;letter-spacing:-.035em;line-height:1;font-size:clamp(34px,4.2vw,60px)}
-.gallery .lead{margin-top:16px;max-width:52ch;color:var(--muted);font-size:17px}
-.bento{margin-top:56px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
-.tile{display:flex;grid-column:span 2}
-.tile--a{grid-column:span 4;grid-row:span 2}
-.tile .shell{flex:1;display:flex;padding:7px;position:relative;transition:border-color .3s ease,transform .16s var(--ease-out)}
-.tile .shell::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;
-  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(198,242,78,.16),transparent 65%)}
-.tile:hover .shell::before{opacity:1}
-.tile .core{flex:1;display:flex;flex-direction:column;position:relative;z-index:1}
-.tile-shot{position:relative;flex:1;min-height:190px;overflow:hidden;transition:clip-path 1.1s var(--ease-io)}
-.js .tile-shot{clip-path:inset(0 0 100% 0)}
-.tile.in .tile-shot{clip-path:inset(0 0 0 0)}
-.tile-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform 1.4s var(--ease-out)}
-.js .tile-shot img{transform:scale(1.08)}
-.tile.in .tile-shot img{transform:scale(1)}
-@media (hover:hover) and (pointer:fine){.tile:hover .tile-shot img{transform:scale(1.035) translateY(-1.5%)}}
-.tile-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-top:1px solid var(--line)}
-.tile-name{font-weight:640;font-stretch:112%;letter-spacing:-.01em}
-.tile-go{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap;transition:color .25s ease}
-.tile-go i{font-style:normal;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;border:1px solid var(--line-2);transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .3s var(--ease-out)}
-.tile:hover .tile-go{color:var(--text)}
-.tile:hover .tile-go i{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);transform:translate(1px,-1px)}
-.tile:active .shell{transform:scale(.99)}
-
-/* ---------- Footer ---------- */
-footer{border-top:1px solid var(--line);padding:40px 0 48px}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.foot p{color:var(--dim);font-size:14px}
-.foot p b{color:var(--text);font-weight:600}
-.foot nav{display:flex;gap:6px;flex-wrap:wrap}
-
 /* ---------- Entry choreography ---------- */
 /* Hidden states only apply when JS runs, so a script failure can never blank the page. */
 .js [data-in]{opacity:0;transform:translateY(18px);filter:blur(8px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out),filter .9s var(--ease-out);transition-delay:var(--d,0ms)}
@@ -158,7 +121,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 .ready h1 .line span{transform:none;transition:transform 1.1s var(--ease-out);transition-delay:var(--d,0ms)}
 
 @media (prefers-reduced-motion:reduce){
-  [data-in],h1 .line span,.shot,.tile-shot,.tile-shot img{transition:opacity .2s ease!important;transform:none!important;filter:none!important;clip-path:none!important}
+  [data-in],h1 .line span,.shot{transition:opacity .2s ease!important;transform:none!important;filter:none!important;clip-path:none!important}
   .sweep,.demo-timer{display:none}
 }
 
@@ -172,10 +135,6 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
   .stage{display:none}
   .demo-timer{display:none}
   .demo{padding:14px 12px}
-  .gallery{padding:72px 0 88px}
-  .bento{grid-template-columns:1fr;gap:14px;margin-top:36px}
-  .tile,.tile--a,.tile--d,.tile--e{grid-column:auto;grid-row:auto}
-  .tile-shot{aspect-ratio:16/10;flex:none}
   .top nav .pill-link:first-child{display:none}
 }
 </style>
@@ -184,7 +143,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 <header class="wrap top">
   <a class="mark" href="./" aria-label="Ramiro Morales, home"><b>RM</b>Ramiro Morales</a>
   <nav aria-label="Links">
-    <a class="pill-link" href="#demos">All demos</a>
+    <a class="pill-link" href="https://github.com/ramirodata/agent-ops-playbook" target="_blank" rel="noopener">Playbook ↗</a>
     <a class="pill-link" href="https://github.com/ramirodata" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
 </header>
@@ -250,49 +209,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
   </div>
 </section>
 
-<section class="gallery" id="demos" aria-labelledby="g-title">
-  <div class="wrap">
-    <h2 id="g-title" data-in>All six, side by side</h2>
-    <p class="lead" data-in style="--d:80ms">Each one runs entirely in your browser with made-up numbers. Click around, change filters, nothing leaves the page.</p>
-    <div class="bento">
-      <a class="tile tile--a" data-in style="--d:0ms" href="demos/ranking/" target="_blank" rel="noopener">
-        <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/ranking.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
-        <div class="tile-meta"><span class="tile-name">AI Ranking System</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
-      </a>
-      <a class="tile" data-in style="--d:90ms" href="demos/meta/" target="_blank" rel="noopener">
-        <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/meta.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
-        <div class="tile-meta"><span class="tile-name">Meta Ads Police</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
-      </a>
-      <a class="tile tile--b" data-in style="--d:180ms" href="demos/calls/" target="_blank" rel="noopener">
-        <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/calls.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
-        <div class="tile-meta"><span class="tile-name">Call Assessments</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
-      </a>
-      <a class="tile tile--c" data-in style="--d:0ms" href="demos/social/" target="_blank" rel="noopener">
-        <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/social.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
-        <div class="tile-meta"><span class="tile-name">Social Media Dashboard</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
-      </a>
-      <a class="tile tile--d" data-in style="--d:90ms" href="demos/followup/" target="_blank" rel="noopener">
-        <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/followup.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
-        <div class="tile-meta"><span class="tile-name">ISA Follow-up Police</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
-      </a>
-      <a class="tile tile--e" data-in style="--d:180ms" href="demos/operations/" target="_blank" rel="noopener">
-        <div class="shell"><div class="core"><div class="tile-shot"><img src="assets/operations.jpg" alt="" loading="lazy" width="1600" height="1000"></div>
-        <div class="tile-meta"><span class="tile-name">Ramiro's Test Company Police</span><span class="tile-go">Open demo <i aria-hidden="true">↗</i></span></div></div></div>
-      </a>
-    </div>
-  </div>
-</section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <p><b>Ramiro Morales</b> &nbsp;AI Systems Architect. Every number on this site is fictional.</p>
-    <nav aria-label="Elsewhere">
-      <a class="pill-link" href="https://github.com/ramirodata/agent-ops-playbook" target="_blank" rel="noopener">Agent ops playbook ↗</a>
-      <a class="pill-link" href="https://github.com/ramirodata" target="_blank" rel="noopener">GitHub ↗</a>
-    </nav>
-  </div>
-</footer>
 
 <script>
 (() => {
@@ -316,14 +234,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
     setTimeout(tick, 300);
   }
 
-  /* Scroll reveals for the gallery. */
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { rootMargin: "0px 0px -12% 0px" });
-  document.querySelectorAll(".gallery [data-in]").forEach(el => io.observe(el));
-
-  /* Cursor spotlight on rows and tiles (per element, so no parent-wide style recalc). */
-  if (finePointer) document.querySelectorAll(".demo, .tile .shell").forEach(el => {
+  /* Cursor spotlight on demo rows (per element, so no parent-wide style recalc). */
+  if (finePointer) document.querySelectorAll(".demo").forEach(el => {
     el.addEventListener("pointermove", e => {
       const r = el.getBoundingClientRect();
       el.style.setProperty("--mx", e.clientX - r.left + "px");
@@ -386,7 +298,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
   const size = () => {
     const dpr = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
     W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(130, (W * H) / 11000));
+    const n = Math.round(Math.min(80, (W * H) / 17000));
     nodes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22, r: Math.random() * 1.3 + .5 }));
     pulses = [];
   };
@@ -417,22 +329,22 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
       for (let j = i + 1; j < nodes.length; j++) {
         const b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
         if (d2 < LINK2) {
-          ctx.strokeStyle = `rgba(236,238,232,${(1 - Math.sqrt(d2) / LINK) * .16})`;
+          ctx.strokeStyle = `rgba(236,238,232,${(1 - Math.sqrt(d2) / LINK) * .09})`;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
       const mx = mouse.x - a.x, my = mouse.y - a.y, md = mx * mx + my * my;
       if (md < 32400) {
-        ctx.strokeStyle = `rgba(198,242,78,${(1 - Math.sqrt(md) / 180) * .45})`;
+        ctx.strokeStyle = `rgba(198,242,78,${(1 - Math.sqrt(md) / 180) * .3})`;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
       }
     }
     ctx.fillStyle = "rgba(236,238,232,.55)";
     for (const p of nodes) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
-    if (t > spawnAt && pulses.length < 14) {
+    if (t > spawnAt && pulses.length < 5) {
       const a = (Math.random() * nodes.length) | 0, b = nearest(a, -1);
       if (b >= 0) pulses.push({ a, b, p: 0, s: .018 + Math.random() * .02, hops: 0 });
-      spawnAt = t + 260 + Math.random() * 380;
+      spawnAt = t + 700 + Math.random() * 900;
     }
     for (let k = pulses.length - 1; k >= 0; k--) {
       const q = pulses[k], A = nodes[q.a], B = nodes[q.b];
