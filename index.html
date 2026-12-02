@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ramiro Morales · AI Systems Architect</title>
-<meta name="description" content="Six live demos of AI systems by Ramiro Morales. AI search ranking, ads, sales calls, lead follow-up, social media and client health, all running on fictional data.">
+<meta name="description" content="Six live demos of AI systems and four AI-made video reels by Ramiro Morales. AI search ranking, ads, sales calls, lead follow-up, social media and client health, on fictional data.">
 <meta name="theme-color" content="#07080a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ramiro Morales · AI Systems Architect">
-<meta property="og:description" content="Six live demos of AI systems. Open any of them, no login needed.">
+<meta property="og:description" content="Six live demos of AI systems and AI-made video. Open any of them, no login needed.">
 <meta property="og:url" content="https://ramirodata.github.io/">
 <meta property="og:image" content="https://ramirodata.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -114,6 +114,35 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
 .btn:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.btn:hover{background:var(--acc)}.btn:hover i{transform:translate(2px,-1px) scale(1.06)}}
 
+/* ---------- AI video ---------- */
+.reels{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-top:18px;padding:0 6px}
+.reels-head{display:grid;gap:4px;align-self:center}
+.reels-head span:first-child{font-weight:640;font-stretch:112%;font-size:17px;letter-spacing:-.01em}
+.reels-head span:last-child{font-size:14px;color:var(--muted)}
+.reels-row{display:grid;grid-template-columns:repeat(4,72px);gap:12px}
+.reel{position:relative;padding:0;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;aspect-ratio:9/16;background:#0c0d10;cursor:pointer;
+  transition:transform .16s var(--ease-out),border-color .25s ease}
+.reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel video{opacity:0;transition:opacity .3s ease}
+.reel.playing video{opacity:1}
+.reel-play{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:999px;display:grid;place-items:center;font-size:9px;padding-left:2px;
+  background:rgba(7,8,10,.6);color:var(--text);border:1px solid rgba(236,238,232,.25);transition:opacity .25s ease,background-color .25s ease,color .25s ease}
+.reel.playing .reel-play{opacity:0}
+.reel:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.reel:hover{border-color:var(--acc)}.reel:hover .reel-play{background:var(--acc);color:var(--acc-ink)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+#player{margin:auto;padding:0;border:0;background:transparent;color:var(--text);max-width:none;max-height:none;overflow:visible}
+#player::backdrop{background:rgba(7,8,10,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.player{display:grid;grid-template-columns:auto 300px;gap:36px;align-items:center}
+#player[open] .player{animation:pop .4s var(--ease-out)}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}}
+.player video{height:min(86dvh,860px);aspect-ratio:9/16;border-radius:22px;background:#000;border:1px solid var(--line-2)}
+.player-copy h2{margin-top:18px;font-weight:700;font-stretch:115%;letter-spacing:-.03em;line-height:1.05;font-size:30px}
+.player-desc{margin-top:12px;color:var(--muted);font-size:16px}
+.player-note{margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.player-copy .btn{margin-top:28px}
+
 /* ---------- Entry choreography ---------- */
 /* Hidden states only apply when JS runs, so a script failure can never blank the page. */
 .js [data-in]{opacity:0;transform:translateY(18px);filter:blur(8px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out),filter .9s var(--ease-out);transition-delay:var(--d,0ms)}
@@ -123,6 +152,7 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
 @media (prefers-reduced-motion:reduce){
   [data-in],h1 .line span,.shot{transition:opacity .2s ease!important;transform:none!important;filter:none!important;clip-path:none!important}
   .sweep,.demo-timer{display:none}
+  #player[open] .player{animation:none}
 }
 
 /* ---------- Responsive ---------- */
@@ -133,6 +163,13 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
   .hero{min-height:auto;padding-bottom:40px}
   .hero-grid{grid-template-columns:1fr;padding-top:12px}
   .stage{display:none}
+  .reels{grid-template-columns:1fr;margin-top:8px}
+  .reels-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .player{grid-template-columns:1fr;gap:16px;justify-items:center;text-align:center;padding:16px}
+  .player video{height:min(68dvh,640px)}
+  .player-copy h2{font-size:24px;margin-top:0}
+  .player-copy .eyebrow{display:none}
+  .player-copy .btn{margin-top:16px}
   .demo-timer{display:none}
   .demo{padding:14px 12px}
   .top nav .pill-link:first-child{display:none}
@@ -186,7 +223,8 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
       </div>
     </div>
 
-    <div class="stage" data-in style="--d:360ms">
+    <div class="right" data-in style="--d:360ms">
+    <div class="stage">
       <div class="screen" id="screen">
         <div class="shell"><div class="core">
           <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">ramirodata.github.io/demos/<b id="url-path">ranking</b>/</span></div>
@@ -206,8 +244,43 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
         <a class="btn" id="cta" href="demos/ranking/" target="_blank" rel="noopener">Open demo <i aria-hidden="true">↗</i></a>
       </div>
     </div>
+    <div class="reels" aria-labelledby="reels-t">
+      <div class="reels-head"><span id="reels-t">AI video</span><span>Short reels made end to end with AI</span></div>
+      <div class="reels-row">
+        <button class="reel" type="button" data-src="media/hire-an-ai-architect.mp4" data-title="What if you hired an AI architect?" data-desc="A 3D animated pitch, scripted, voiced and rendered with AI." data-note="Characters and voice are AI-generated.">
+          <img src="media/hire-an-ai-architect.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="reel-play" aria-hidden="true">▶</span><span class="sr">Play: What if you hired an AI architect?</span>
+        </button>
+        <button class="reel" type="button" data-src="media/ai-stories-home-robot.mp4" data-title="AI Stories: the robot with a human inside" data-desc="A short news reel researched, written, voiced and captioned by an AI video pipeline." data-note="The presenter is an AI avatar.">
+          <img src="media/ai-stories-home-robot.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="reel-play" aria-hidden="true">▶</span><span class="sr">Play: AI Stories, the robot with a human inside</span>
+        </button>
+        <button class="reel" type="button" data-src="media/ai-stories-floating-robot.mp4" data-title="AI Stories: the robot people hug" data-desc="Another reel from the same pipeline, from research to captions in one run." data-note="The presenter is an AI avatar.">
+          <img src="media/ai-stories-floating-robot.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="reel-play" aria-hidden="true">▶</span><span class="sr">Play: AI Stories, the robot people hug</span>
+        </button>
+        <button class="reel" type="button" data-src="media/ai-avatar-free-seo-tool.mp4" data-title="AI avatar: a free SEO tool" data-desc="A talking-head reel made with an AI avatar and a cloned voice." data-note="The presenter is an AI avatar.">
+          <img src="media/ai-avatar-free-seo-tool.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="reel-play" aria-hidden="true">▶</span><span class="sr">Play: AI avatar, a free SEO tool</span>
+        </button>
+      </div>
+    </div>
+    </div>
   </div>
 </section>
+
+<dialog id="player" aria-labelledby="player-t">
+  <div class="player">
+    <video controls playsinline></video>
+    <div class="player-copy">
+      <p class="eyebrow"><i></i>AI video</p>
+      <h2 id="player-t"></h2>
+      <p class="player-desc"></p>
+      <p class="player-note"></p>
+      <button class="btn" type="button" id="player-close">Close <i aria-hidden="true">✕</i></button>
+    </div>
+  </div>
+</dialog>
 
 </main>
 
@@ -272,6 +345,27 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
     if (reduce || !desktop.matches) return;
     auto = true; rows[active].classList.remove("cycling"); void rows[active].offsetWidth; rows[active].classList.add("cycling");
   });
+
+  /* AI video: thumbnails preview muted on hover (loaded only then), click opens the player with sound. */
+  const dlg = document.getElementById("player"), pv = dlg.querySelector("video");
+  document.querySelectorAll(".reel").forEach(r => {
+    const v = r.querySelector("video");
+    v.addEventListener("playing", () => r.classList.add("playing"));
+    if (finePointer && !reduce) {
+      r.addEventListener("pointerenter", () => { if (!v.getAttribute("src")) v.src = r.dataset.src; v.play().catch(() => {}); });
+      r.addEventListener("pointerleave", () => { v.pause(); r.classList.remove("playing"); });
+    }
+    r.addEventListener("click", () => {
+      document.getElementById("player-t").textContent = r.dataset.title;
+      dlg.querySelector(".player-desc").textContent = r.dataset.desc;
+      dlg.querySelector(".player-note").textContent = r.dataset.note;
+      pv.poster = r.querySelector("img").src; pv.src = r.dataset.src;
+      dlg.showModal(); pv.play().catch(() => {});
+    });
+  });
+  document.getElementById("player-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", () => { pv.pause(); pv.removeAttribute("src"); pv.load(); });
 
   /* Screen tilt: spring-like lerp toward the pointer, loop stops once settled. */
   const screen = document.getElementById("screen"), stage = screen.parentElement;
