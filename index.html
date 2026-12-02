@@ -62,6 +62,19 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{font-size:13px;color:var(--muted);padding:4px 11px;border:1px solid var(--line-2);border-radius:999px;transition:color .2s ease,background-color .2s ease,border-color .2s ease}
 .chip:hover,.chip:focus-visible{color:var(--acc-ink);background:var(--acc);border-color:var(--acc)}
+.quotes{position:relative;display:grid;padding:8px 16px}
+.quote{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+.quote.on{opacity:1;visibility:visible}
+.quote blockquote{font-size:15px;line-height:1.45}
+.quote figcaption{margin-top:5px;font-size:13px;line-height:1.35;color:var(--muted)}
+.quote figcaption b{display:block;color:var(--text);font-weight:600}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.qdots{display:inline-flex;vertical-align:middle;margin:-4px 0 -4px 4px}
+.qdots button{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.qdots button::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--line-2);transition:background-color .25s ease}
+.qdots button.on::before{background:var(--acc)}
+.lh-link{color:var(--dim);transition:color .2s ease}
+.lh-link:hover{color:var(--text)}
 .list-head{margin:32px 0 6px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--dim)}
 .list-head span:first-child{color:var(--muted)}
 .demos{display:grid;gap:2px}
@@ -120,8 +133,8 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
 
 /* ---------- Responsive ---------- */
 @media (max-width:1100px){.hero-grid{gap:36px}.demo-desc{font-size:13.5px}.reel{width:64px}}
-@media (min-width:901px) and (max-height:900px){.top{height:48px}.bio{margin-top:10px;font-size:14px;max-width:52ch}h1{font-size:clamp(36px,3.6vw,60px)}.list-head{margin-top:16px}.demo,.still{padding:4px 16px}.chips{margin-top:6px}.demo-desc{margin-top:1px;font-size:13px;line-height:1.35}.demo-go{width:34px;height:34px}}
-@media (min-width:901px) and (max-height:720px){h1{font-size:clamp(32px,3.2vw,48px)}.bio{max-width:none}.list-head{margin:10px 0 4px}.demo,.still{padding:2px 16px}.chips{margin-top:4px}.chip{padding:2px 10px}}
+@media (min-width:901px) and (max-height:1000px){.top{height:48px}.bio{margin-top:10px;font-size:14px;max-width:52ch}h1{font-size:clamp(36px,3.6vw,60px)}.list-head{margin-top:16px}.demo,.still,.quotes{padding:4px 16px}.quote blockquote{font-size:14px}.chips{margin-top:6px}.demo-desc{margin-top:1px;font-size:13px;line-height:1.35}.demo-go{width:34px;height:34px}}
+@media (min-width:901px) and (max-height:720px){h1{font-size:clamp(32px,3.2vw,48px)}.bio{max-width:none}.list-head{margin:10px 0 4px}.demo,.still,.quotes{padding:2px 16px}.quote blockquote{font-size:13px;line-height:1.4}.still .demo-desc{display:none}.chips{gap:4px}.chip{font-size:12px;padding:2px 8px}.chips{margin-top:4px}.chip{padding:2px 10px}}
 @media (max-width:900px){
   .wrap{padding:0 20px}
   .hero{min-height:auto;padding-bottom:40px}
@@ -134,6 +147,7 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
   .playlist-t{grid-column:1/-1;text-align:center}
   .reel{width:64px}
   .demo{padding:12px}
+  .proof{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -141,6 +155,7 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
 <header class="wrap top">
   <a class="pill-link" href="https://github.com/ramirodata/agent-ops-playbook" target="_blank" rel="noopener">Playbook ↗</a>
   <a class="pill-link" href="https://github.com/ramirodata" target="_blank" rel="noopener">GitHub ↗</a>
+  <a class="pill-link" href="https://www.linkedin.com/in/ramgt/" target="_blank" rel="noopener">LinkedIn ↗</a>
 </header>
 
 <main>
@@ -180,14 +195,26 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
         </a>
       </nav>
 
+      <div class="proof">
+      <div>
       <div class="list-head" data-in style="--d:700ms"><span>Still in use</span><span>3 video tutorials</span></div>
       <div class="still" data-in style="--d:740ms">
-        <span class="demo-name">Plecto: Getting Started series</span><span class="demo-desc">Years later, the Danish dashboard company still uses my tutorials in its help center.</span>
+        <span class="demo-name">Plecto help center</span><span class="demo-desc">Years later, the Danish dashboard company still uses my video tutorials.</span>
         <nav class="chips" aria-label="Plecto video tutorials">
-          <a class="chip" href="https://www.plecto.com/documentation/getting-started/tutorials/getting-started-from-data-to-dashboards/" target="_blank" rel="noopener">From data to dashboards ↗</a>
-          <a class="chip" href="https://www.plecto.com/documentation/getting-started/tutorials/getting-started-integrate-your-data/" target="_blank" rel="noopener">Integrate your data ↗</a>
-          <a class="chip" href="https://www.plecto.com/documentation/getting-started/tutorials/getting-started-invite-your-teams-to-plecto/" target="_blank" rel="noopener">Invite your teams ↗</a>
+          <a class="chip" href="https://www.plecto.com/documentation/getting-started/tutorials/getting-started-from-data-to-dashboards/" target="_blank" rel="noopener" title="Getting Started: From Data to Dashboards">Dashboards ↗</a>
+          <a class="chip" href="https://www.plecto.com/documentation/getting-started/tutorials/getting-started-integrate-your-data/" target="_blank" rel="noopener" title="Getting Started: Integrate Your Data">Integrations ↗</a>
+          <a class="chip" href="https://www.plecto.com/documentation/getting-started/tutorials/getting-started-invite-your-teams-to-plecto/" target="_blank" rel="noopener" title="Getting Started: Invite Your Teams to Plecto">Teams ↗</a>
         </nav>
+      </div>
+      </div>
+      <div>
+      <div class="list-head" data-in style="--d:780ms"><span>Recommendations <span class="qdots"><button type="button" aria-label="Recommendation 1" class="on"></button><button type="button" aria-label="Recommendation 2"></button><button type="button" aria-label="Recommendation 3"></button></span></span><a class="lh-link" href="https://www.linkedin.com/in/ramgt/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      <div class="quotes" data-in style="--d:820ms" id="quotes">
+          <figure class="quote on"><blockquote>“No challenge is too big for Ramiro.”</blockquote><figcaption><b>Vagner Costa</b>Head of Customer Service &amp; Success, my manager</figcaption></figure>
+          <figure class="quote"><blockquote>“Ramiro was a boost of energy in every day who brought professionalism and positivity to every task.”</blockquote><figcaption><b>Katie Burns</b>B2B Customer Success &amp; Operations</figcaption></figure>
+          <figure class="quote"><blockquote>“Ramiro is a highly talented and reliable colleague.”</blockquote><figcaption><b>Linda Zvaigzne</b>Senior Technical Project Manager</figcaption></figure>
+      </div>
+      </div>
       </div>
     </div>
 
@@ -263,6 +290,15 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
   main.addEventListener("ended", ambient);
   reels.forEach(r => r.addEventListener("click", () => load(r, true)));
   ambient();
+
+  /* Recommendations: one quote at a time, rotates every 8s, pauses on hover or focus; dots switch by hand. */
+  const qs = [...document.querySelectorAll(".quote")], qd = [...document.querySelectorAll(".qdots button")], qbox = document.getElementById("quotes");
+  let qi = 0, qpause = false;
+  const showQ = i => { qi = i; qs.forEach((q, k) => q.classList.toggle("on", k === i)); qd.forEach((d, k) => d.classList.toggle("on", k === i)); };
+  qd.forEach((d, k) => d.addEventListener("click", () => showQ(k)));
+  ["pointerenter", "focusin"].forEach(e => qbox.addEventListener(e, () => qpause = true));
+  ["pointerleave", "focusout"].forEach(e => qbox.addEventListener(e, () => qpause = false));
+  if (!reduce) setInterval(() => { if (!qpause && !document.hidden) showQ((qi + 1) % qs.length); }, 8000);
 
   /* Neural field: drifting nodes, links by distance, and signals that hop node to node. */
   const cv = document.getElementById("field"), ctx = cv.getContext("2d"), hero = cv.parentElement;
