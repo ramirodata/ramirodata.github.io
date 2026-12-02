@@ -58,6 +58,10 @@ h1 .line span{display:block}
 h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,238,232,.85)}
 
 .bio{margin-top:16px;max-width:44ch;font-size:16px;line-height:1.45;color:var(--muted)}
+.still{padding:8px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;color:var(--muted);padding:4px 11px;border:1px solid var(--line-2);border-radius:999px;transition:color .2s ease,background-color .2s ease,border-color .2s ease}
+.chip:hover,.chip:focus-visible{color:var(--acc-ink);background:var(--acc);border-color:var(--acc)}
 .list-head{margin:32px 0 6px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--dim)}
 .list-head span:first-child{color:var(--muted)}
 .demos{display:grid;gap:2px}
@@ -116,8 +120,8 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
 
 /* ---------- Responsive ---------- */
 @media (max-width:1100px){.hero-grid{gap:36px}.demo-desc{font-size:13.5px}.reel{width:64px}}
-@media (min-width:901px) and (max-height:900px){.top{height:48px}.bio{margin-top:10px;font-size:14px;max-width:52ch}h1{font-size:clamp(36px,3.6vw,60px)}.list-head{margin-top:16px}.demo{padding:4px 16px}.demo-desc{margin-top:1px;font-size:13px;line-height:1.35}.demo-go{width:34px;height:34px}}
-@media (min-width:901px) and (max-height:720px){h1{font-size:clamp(32px,3.2vw,48px)}.bio{max-width:none}.list-head{margin:10px 0 4px}.demo{padding:2px 16px}}
+@media (min-width:901px) and (max-height:900px){.top{height:48px}.bio{margin-top:10px;font-size:14px;max-width:52ch}h1{font-size:clamp(36px,3.6vw,60px)}.list-head{margin-top:16px}.demo,.still{padding:4px 16px}.chips{margin-top:6px}.demo-desc{margin-top:1px;font-size:13px;line-height:1.35}.demo-go{width:34px;height:34px}}
+@media (min-width:901px) and (max-height:720px){h1{font-size:clamp(32px,3.2vw,48px)}.bio{max-width:none}.list-head{margin:10px 0 4px}.demo,.still{padding:2px 16px}.chips{margin-top:4px}.chip{padding:2px 10px}}
 @media (max-width:900px){
   .wrap{padding:0 20px}
   .hero{min-height:auto;padding-bottom:40px}
@@ -146,7 +150,7 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
     <div>
       <p class="kicker" data-in style="--d:80ms">Portfolio</p>
       <h1 id="name"><span class="line"><span style="--d:160ms">Ramiro</span></span><span class="line"><span style="--d:280ms">Morales</span></span></h1>
-      <p class="bio" data-in style="--d:360ms">10+ years in technology, automation and AI. I build systems that grow revenue and save teams hours, working directly with CEOs and management.</p>
+      <p class="bio" data-in style="--d:360ms">10+ years in technology, automation and AI. I build secure, data‑driven systems that grow revenue and save teams hours, and I work proactively with CEOs and management.</p>
 
       <div class="list-head" data-in style="--d:420ms"><span>Live demos</span><span>Fictional data, no login</span></div>
       <nav class="demos" aria-label="Live demos">
@@ -176,13 +180,15 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
         </a>
       </nav>
 
-      <div class="list-head" data-in style="--d:700ms"><span>Still in use</span><span>Plecto help center</span></div>
-      <nav class="demos" aria-label="Still in use">
-        <a class="demo" data-in style="--d:740ms" href="https://www.plecto.com/documentation/getting-started/tutorials/getting-started-from-data-to-dashboards/" target="_blank" rel="noopener">
-          <span><span class="demo-name">Plecto: From Data to Dashboards</span><span class="demo-desc">Years later, the Danish dashboard company still uses my video tutorial.</span></span>
-          <span class="demo-go" aria-hidden="true">↗</span>
-        </a>
-      </nav>
+      <div class="list-head" data-in style="--d:700ms"><span>Still in use</span><span>3 video tutorials</span></div>
+      <div class="still" data-in style="--d:740ms">
+        <span class="demo-name">Plecto: Getting Started series</span><span class="demo-desc">Years later, the Danish dashboard company still uses my tutorials in its help center.</span>
+        <nav class="chips" aria-label="Plecto video tutorials">
+          <a class="chip" href="https://www.plecto.com/documentation/getting-started/tutorials/getting-started-from-data-to-dashboards/" target="_blank" rel="noopener">From data to dashboards ↗</a>
+          <a class="chip" href="https://www.plecto.com/documentation/getting-started/tutorials/getting-started-integrate-your-data/" target="_blank" rel="noopener">Integrate your data ↗</a>
+          <a class="chip" href="https://www.plecto.com/documentation/getting-started/tutorials/getting-started-invite-your-teams-to-plecto/" target="_blank" rel="noopener">Invite your teams ↗</a>
+        </nav>
+      </div>
     </div>
 
     <div class="right" data-in style="--d:120ms">
@@ -194,20 +200,20 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
               <button class="sound" type="button" id="sound"><i aria-hidden="true">▶</i>Play with sound</button>
             </div>
           </div>
-          <p class="now" id="now"><b>What if you hired an AI architect?</b>3D animated pitch. Characters and voice are AI-generated.</p>
+          <p class="now" id="now"><b>What if you hired an AI architect?</b>100% AI: characters, voice, animation and editing.</p>
         </div>
         <div class="playlist" aria-label="More AI video">
-          <span class="playlist-t">AI video</span>
-          <button class="reel on" type="button" data-src="media/hire-an-ai-architect.mp4" data-title="What if you hired an AI architect?" data-note="3D animated pitch. Characters and voice are AI-generated.">
+          <span class="playlist-t">100% AI video</span>
+          <button class="reel on" type="button" data-src="media/hire-an-ai-architect.mp4" data-title="What if you hired an AI architect?" data-note="100% AI: characters, voice, animation and editing.">
             <img src="media/hire-an-ai-architect.jpg" alt="" width="540" height="960"><span class="reel-play" aria-hidden="true">▶</span><span class="sr">Play: What if you hired an AI architect?</span>
           </button>
-          <button class="reel" type="button" data-src="media/ai-stories-home-robot.mp4" data-title="AI Stories: the robot with a human inside" data-note="News reel made by an AI video pipeline. The presenter is an AI avatar.">
+          <button class="reel" type="button" data-src="media/ai-stories-home-robot.mp4" data-title="AI Stories: the robot with a human inside" data-note="100% AI: research, script, avatar, voice and editing.">
             <img src="media/ai-stories-home-robot.jpg" alt="" width="540" height="960" loading="lazy"><span class="reel-play" aria-hidden="true">▶</span><span class="sr">Play: AI Stories, the robot with a human inside</span>
           </button>
-          <button class="reel" type="button" data-src="media/ai-stories-floating-robot.mp4" data-title="AI Stories: the robot people hug" data-note="Same pipeline, from research to captions. The presenter is an AI avatar.">
+          <button class="reel" type="button" data-src="media/ai-stories-floating-robot.mp4" data-title="AI Stories: the robot people hug" data-note="100% AI, same pipeline: avatar, voice, b-roll and captions.">
             <img src="media/ai-stories-floating-robot.jpg" alt="" width="540" height="960" loading="lazy"><span class="reel-play" aria-hidden="true">▶</span><span class="sr">Play: AI Stories, the robot people hug</span>
           </button>
-          <button class="reel" type="button" data-src="media/ai-avatar-free-seo-tool.mp4" data-title="AI avatar: a free SEO tool" data-note="Talking-head reel with a cloned voice. The presenter is an AI avatar.">
+          <button class="reel" type="button" data-src="media/ai-avatar-free-seo-tool.mp4" data-title="AI avatar: a free SEO tool" data-note="100% AI: avatar, cloned voice and editing.">
             <img src="media/ai-avatar-free-seo-tool.jpg" alt="" width="540" height="960" loading="lazy"><span class="reel-play" aria-hidden="true">▶</span><span class="sr">Play: AI avatar, a free SEO tool</span>
           </button>
         </div>
