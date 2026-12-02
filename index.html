@@ -41,30 +41,23 @@ img{display:block;max-width:100%}
 .wrap{max-width:1400px;margin:0 auto;padding:0 40px}
 
 /* ---------- Header ---------- */
-.top{position:relative;z-index:2;height:76px;display:flex;align-items:center;justify-content:space-between}
-.mark{display:flex;align-items:center;gap:12px;font-weight:650;font-stretch:112%;letter-spacing:-.01em}
-.mark b{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink);font-size:13px;font-weight:800;font-stretch:125%}
+.top{position:relative;z-index:2;height:60px;display:flex;align-items:center;justify-content:flex-end}
 .top nav{display:flex;gap:6px}
 .pill-link{font-size:14px;color:var(--muted);padding:8px 14px;border-radius:999px;transition:color .2s ease,background-color .2s ease}
 .pill-link:hover{color:var(--text);background:rgba(236,238,232,.06)}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;isolation:isolate;min-height:calc(100dvh - 76px);padding-bottom:24px;overflow:hidden}
+.hero{position:relative;isolation:isolate;min-height:calc(100dvh - 60px);padding-bottom:24px;overflow:hidden}
 #field{position:absolute;inset:0;width:100%;height:100%;z-index:-1;
   -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
 
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;padding-top:6px}
 
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);
-  padding:7px 14px 7px 12px;border:1px solid rgba(198,242,78,.28);border-radius:999px;background:rgba(198,242,78,.05)}
-.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(198,242,78,.15)}
-h1{margin-top:16px;font-weight:720;font-stretch:125%;letter-spacing:-.045em;line-height:.9;font-size:clamp(44px,4.6vw,76px)}
+h1{margin-top:10px;font-weight:720;font-stretch:125%;letter-spacing:-.045em;line-height:.9;font-size:clamp(44px,4.6vw,76px)}
 h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
 h1 .line span{display:block}
 .js h1 .line span{transform:translateY(105%)}
 h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,238,232,.85)}
-.sub{margin-top:18px;max-width:40ch;font-size:clamp(17px,1.35vw,20px);line-height:1.45;color:var(--muted)}
-.sub strong{color:var(--text);font-weight:560}
 
 .list-head{margin:16px 0 6px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--dim)}
 .list-head span:first-child{color:var(--muted)}
@@ -114,12 +107,19 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
 .btn:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.btn:hover{background:var(--acc)}.btn:hover i{transform:translate(2px,-1px) scale(1.06)}}
 
+.kicker{font-size:15px;color:var(--muted);letter-spacing:.01em}
+
 /* ---------- AI video ---------- */
 .reels{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-top:18px;padding:0 6px}
 .reels-head{display:grid;gap:4px;align-self:center}
 .reels-head span:first-child{font-weight:640;font-stretch:112%;font-size:17px;letter-spacing:-.01em}
 .reels-head span:last-child{font-size:14px;color:var(--muted)}
-.reels-row{display:grid;grid-template-columns:repeat(4,72px);gap:12px}
+.reels-row{display:grid;grid-template-columns:repeat(3,72px);gap:12px}
+.intro{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.reel--feature{width:144px;border-radius:18px;display:block}
+.reel-hint{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.04em;padding:5px 6px;border-radius:999px;
+  background:rgba(7,8,10,.62);color:var(--text);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background-color .25s ease,color .25s ease}
+@media (hover:hover) and (pointer:fine){.reel--feature:hover .reel-hint{background:var(--acc);color:var(--acc-ink)}}
 .reel{position:relative;padding:0;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;aspect-ratio:9/16;background:#0c0d10;cursor:pointer;
   transition:transform .16s var(--ease-out),border-color .25s ease}
 .reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -138,7 +138,7 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
 #player[open] .player{animation:pop .4s var(--ease-out)}
 @keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}}
 .player video{height:min(86dvh,860px);aspect-ratio:9/16;border-radius:22px;background:#000;border:1px solid var(--line-2)}
-.player-copy h2{margin-top:18px;font-weight:700;font-stretch:115%;letter-spacing:-.03em;line-height:1.05;font-size:30px}
+.player-copy h2{margin-top:0;font-weight:700;font-stretch:115%;letter-spacing:-.03em;line-height:1.05;font-size:30px}
 .player-desc{margin-top:12px;color:var(--muted);font-size:16px}
 .player-note{margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--dim)}
 .player-copy .btn{margin-top:28px}
@@ -157,18 +157,19 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
 
 /* ---------- Responsive ---------- */
 @media (max-width:1100px){.hero-grid{gap:40px}.demo-desc{font-size:13.5px}}
-@media (min-width:901px) and (max-height:820px){h1{font-size:clamp(40px,3.8vw,60px)}.sub{font-size:16px}}
+@media (min-width:901px) and (max-height:820px){h1{font-size:clamp(40px,3.8vw,60px)}.reel--feature{width:132px}}
 @media (max-width:900px){
   .wrap{padding:0 20px}
   .hero{min-height:auto;padding-bottom:40px}
   .hero-grid{grid-template-columns:1fr;padding-top:12px}
   .stage{display:none}
   .reels{grid-template-columns:1fr;margin-top:8px}
-  .reels-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .reels-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .intro{gap:16px}
+  .reel--feature{width:104px}
   .player{grid-template-columns:1fr;gap:16px;justify-items:center;text-align:center;padding:16px}
   .player video{height:min(68dvh,640px)}
   .player-copy h2{font-size:24px;margin-top:0}
-  .player-copy .eyebrow{display:none}
   .player-copy .btn{margin-top:16px}
   .demo-timer{display:none}
   .demo{padding:14px 12px}
@@ -178,7 +179,6 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
 </head>
 <body>
 <header class="wrap top">
-  <a class="mark" href="./" aria-label="Ramiro Morales, home"><b>RM</b>Ramiro Morales</a>
   <nav aria-label="Links">
     <a class="pill-link" href="https://github.com/ramirodata/agent-ops-playbook" target="_blank" rel="noopener">Playbook ↗</a>
     <a class="pill-link" href="https://github.com/ramirodata" target="_blank" rel="noopener">GitHub ↗</a>
@@ -190,9 +190,18 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow" data-in style="--d:80ms"><i></i><span id="role">AI Systems Architect</span></p>
-      <h1 id="name"><span class="line"><span style="--d:160ms">Ramiro</span></span><span class="line"><span style="--d:280ms">Morales</span></span></h1>
-      <p class="sub" data-in style="--d:420ms">I design AI systems that <strong>watch a business around the clock</strong> and tell people what needs attention.</p>
+      <div class="intro">
+        <div class="feature" data-in style="--d:60ms">
+          <button class="reel reel--feature" type="button" data-src="media/hire-an-ai-architect.mp4" data-title="What if you hired an AI architect?" data-desc="A 3D animated pitch, scripted, voiced and rendered with AI." data-note="Characters and voice are AI-generated.">
+            <img src="media/hire-an-ai-architect.jpg" alt="" width="540" height="960" fetchpriority="high"><video muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span class="reel-play" aria-hidden="true">▶</span><span class="reel-hint" aria-hidden="true">Play with sound</span><span class="sr">Play with sound: What if you hired an AI architect?</span>
+          </button>
+        </div>
+        <div>
+          <p class="kicker" data-in style="--d:80ms">Portfolio</p>
+          <h1 id="name"><span class="line"><span style="--d:160ms">Ramiro</span></span><span class="line"><span style="--d:280ms">Morales</span></span></h1>
+        </div>
+      </div>
 
       <div class="list-head" data-in style="--d:520ms"><span>Live demos</span><span>Fictional data, no login</span></div>
       <div class="demos" id="demo-list">
@@ -247,10 +256,6 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
     <div class="reels" aria-labelledby="reels-t">
       <div class="reels-head"><span id="reels-t">AI video</span><span>Short reels made end to end with AI</span></div>
       <div class="reels-row">
-        <button class="reel" type="button" data-src="media/hire-an-ai-architect.mp4" data-title="What if you hired an AI architect?" data-desc="A 3D animated pitch, scripted, voiced and rendered with AI." data-note="Characters and voice are AI-generated.">
-          <img src="media/hire-an-ai-architect.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true"></video>
-          <span class="reel-play" aria-hidden="true">▶</span><span class="sr">Play: What if you hired an AI architect?</span>
-        </button>
         <button class="reel" type="button" data-src="media/ai-stories-home-robot.mp4" data-title="AI Stories: the robot with a human inside" data-desc="A short news reel researched, written, voiced and captioned by an AI video pipeline." data-note="The presenter is an AI avatar.">
           <img src="media/ai-stories-home-robot.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true"></video>
           <span class="reel-play" aria-hidden="true">▶</span><span class="sr">Play: AI Stories, the robot with a human inside</span>
@@ -273,7 +278,6 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
   <div class="player">
     <video controls playsinline></video>
     <div class="player-copy">
-      <p class="eyebrow"><i></i>AI video</p>
       <h2 id="player-t"></h2>
       <p class="player-desc"></p>
       <p class="player-note"></p>
@@ -293,19 +297,6 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
   /* Entry: wait for the display font so the headline does not reflow mid-animation. */
   const start = () => document.body.classList.add("ready");
   Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]).then(() => requestAnimationFrame(start));
-
-  /* Role line decodes once, like a system coming online. Mono font, so width never jumps. */
-  const role = document.getElementById("role");
-  if (!reduce) {
-    const final = role.textContent, glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>_#";
-    let frame = 0;
-    const tick = () => {
-      const done = Math.floor(frame / 2);
-      role.textContent = [...final].map((c, i) => c === " " || i < done ? c : glyphs[(Math.random() * glyphs.length) | 0]).join("");
-      if (done < final.length) { frame++; setTimeout(tick, 34); } else role.textContent = final;
-    };
-    setTimeout(tick, 300);
-  }
 
   /* Cursor spotlight on demo rows (per element, so no parent-wide style recalc). */
   if (finePointer) document.querySelectorAll(".demo").forEach(el => {
@@ -351,7 +342,7 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
   document.querySelectorAll(".reel").forEach(r => {
     const v = r.querySelector("video");
     v.addEventListener("playing", () => r.classList.add("playing"));
-    if (finePointer && !reduce) {
+    if (finePointer && !reduce && !r.classList.contains("reel--feature")) {
       r.addEventListener("pointerenter", () => { if (!v.getAttribute("src")) v.src = r.dataset.src; v.play().catch(() => {}); });
       r.addEventListener("pointerleave", () => { v.pause(); r.classList.remove("playing"); });
     }
@@ -360,12 +351,17 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
       dlg.querySelector(".player-desc").textContent = r.dataset.desc;
       dlg.querySelector(".player-note").textContent = r.dataset.note;
       pv.poster = r.querySelector("img").src; pv.src = r.dataset.src;
+      document.querySelectorAll(".reel video").forEach(x => x.pause());
       dlg.showModal(); pv.play().catch(() => {});
     });
   });
+  /* The pitch next to the name plays muted on its own; it resumes after the player closes. */
+  const feat = document.querySelector(".reel--feature video");
+  const playFeat = () => { if (reduce) return; if (!feat.getAttribute("src")) feat.src = feat.parentElement.dataset.src; feat.play().catch(() => {}); };
+  playFeat();
   document.getElementById("player-close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", () => { pv.pause(); pv.removeAttribute("src"); pv.load(); });
+  dlg.addEventListener("close", () => { pv.pause(); pv.removeAttribute("src"); pv.load(); playFeat(); });
 
   /* Screen tilt: spring-like lerp toward the pointer, loop stops once settled. */
   const screen = document.getElementById("screen"), stage = screen.parentElement;
