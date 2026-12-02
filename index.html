@@ -57,6 +57,7 @@ h1 .line span{display:block}
 .js h1 .line span{transform:translateY(105%)}
 h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,238,232,.85)}
 
+.bio{margin-top:16px;max-width:44ch;font-size:16px;line-height:1.45;color:var(--muted)}
 .list-head{margin:32px 0 6px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--dim)}
 .list-head span:first-child{color:var(--muted)}
 .demos{display:grid;gap:2px}
@@ -115,7 +116,8 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
 
 /* ---------- Responsive ---------- */
 @media (max-width:1100px){.hero-grid{gap:36px}.demo-desc{font-size:13.5px}.reel{width:64px}}
-@media (min-width:901px) and (max-height:820px){.top{height:48px}h1{font-size:clamp(36px,3.6vw,60px)}.list-head{margin-top:16px}.demo{padding:4px 16px}.demo-desc{margin-top:1px;font-size:13px;line-height:1.35}.demo-go{width:34px;height:34px}}
+@media (min-width:901px) and (max-height:900px){.top{height:48px}.bio{margin-top:10px;font-size:14px;max-width:52ch}h1{font-size:clamp(36px,3.6vw,60px)}.list-head{margin-top:16px}.demo{padding:4px 16px}.demo-desc{margin-top:1px;font-size:13px;line-height:1.35}.demo-go{width:34px;height:34px}}
+@media (min-width:901px) and (max-height:720px){h1{font-size:clamp(32px,3.2vw,48px)}.bio{max-width:none}.list-head{margin:10px 0 4px}.demo{padding:2px 16px}}
 @media (max-width:900px){
   .wrap{padding:0 20px}
   .hero{min-height:auto;padding-bottom:40px}
@@ -144,6 +146,7 @@ h1 .line:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px rgba(236,
     <div>
       <p class="kicker" data-in style="--d:80ms">Portfolio</p>
       <h1 id="name"><span class="line"><span style="--d:160ms">Ramiro</span></span><span class="line"><span style="--d:280ms">Morales</span></span></h1>
+      <p class="bio" data-in style="--d:360ms">10+ years in technology, automation and AI. I build systems that grow revenue and save teams hours, working directly with CEOs and management.</p>
 
       <div class="list-head" data-in style="--d:420ms"><span>Live demos</span><span>Fictional data, no login</span></div>
       <nav class="demos" aria-label="Live demos">
